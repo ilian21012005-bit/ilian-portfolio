@@ -16,7 +16,6 @@ export type Project = {
 	title: Localized;
 	description: Localized;
 	techStack: string[];
-	featured?: boolean;
 	status?: "in-progress" | "done";
 	links?: ProjectLinks;
 	highlights?: Localized<string[]>;
@@ -30,7 +29,6 @@ export type ResolvedProject = {
 	title: string;
 	description: string;
 	techStack: string[];
-	featured?: boolean;
 	status?: "in-progress" | "done";
 	links?: ProjectLinks;
 	highlights?: string[];
@@ -48,7 +46,6 @@ export function resolveProject(
 		title: loc(project.title, locale),
 		description: loc(project.description, locale),
 		techStack: project.techStack,
-		featured: project.featured,
 		status: project.status,
 		links: project.links,
 		highlights: project.highlights
@@ -74,7 +71,6 @@ export const PROJECTS: Project[] = [
 			fr: "Lab GNS3 multi-sites (Data-Tricks)",
 			en: "Multi-site GNS3 lab (Data-Tricks)",
 		},
-		featured: true,
 		description: {
 			fr: "Stage infrastructure & sécurité en fintech : laboratoire GNS3 multi-sites (France, Tunisie, Cloud). Segmentation inter-VLAN, filtrage par moindre privilège, VPN IPsec IKEv2 sur MikroTik CHR, inventaire GLPI.",
 			en: "Infrastructure & security internship in fintech: multi-site GNS3 lab (France, Tunisia, Cloud). Inter-VLAN segmentation, least-privilege firewall rules, IPsec IKEv2 VPN on MikroTik CHR, GLPI inventory.",
@@ -142,7 +138,6 @@ export const PROJECTS: Project[] = [
 			fr: "Analyse d’attaques — MITRE, Wireshark, Suricata",
 			en: "Attack analysis — MITRE, Wireshark, Suricata",
 		},
-		featured: true,
 		description: {
 			fr: "UE R5B09 (BUT 3) : cartographie ATT&CK, analyse de captures réseau (scans, force brute, C2, exfiltration) et écriture de règles Suricata. Observation du trafic, formulation d’hypothèses et recommandations de durcissement.",
 			en: "R5B09 course (BUT 3): ATT&CK mapping, network capture analysis (scans, brute force, C2, exfiltration) and Suricata rules. Traffic observation, hypothesis testing and hardening recommendations.",
@@ -201,7 +196,6 @@ export const PROJECTS: Project[] = [
 			fr: "Lab Active Directory / LDAP",
 			en: "Active Directory / LDAP lab",
 		},
-		featured: true,
 		status: "in-progress",
 		description: {
 			fr: "UE R5B06 Services complexes : mini-infrastructure Windows Server 2022 (AD DS / LDAP) et poste Windows 11. Jointure au domaine, OU, groupes, GPO ; suite TP2 notions avancées. WLAN / VPN au programme du cours.",
@@ -270,7 +264,6 @@ export const PROJECTS: Project[] = [
 			fr: "Continuité de service & supervision",
 			en: "Business continuity & monitoring",
 		},
-		featured: true,
 		description: {
 			fr: "UE R5B08 : analyse de risques (RTO/RPO) puis stack de supervision Prometheus, Grafana, node_exporter et Nagios — alertes CPU et débit pour détecter une exfiltration avant chiffrement.",
 			en: "R5B08: risk analysis (RTO/RPO) then Prometheus, Grafana, node_exporter and Nagios monitoring — CPU and bandwidth alerts to catch exfiltration before encryption.",
@@ -625,9 +618,14 @@ export const PROJECTS: Project[] = [
 	},
 ];
 
-export const FEATURED_PROJECTS = PROJECTS.filter((p) => p.featured);
-export const SECONDARY_PROJECTS = PROJECTS.filter((p) => !p.featured);
-
 export function getProject(slug: string) {
 	return PROJECTS.find((p) => p.slug === slug);
+}
+
+export function requireProject(slug: string): Project {
+	const project = getProject(slug);
+	if (!project) {
+		throw new Error(`Unknown project slug: ${slug}`);
+	}
+	return project;
 }

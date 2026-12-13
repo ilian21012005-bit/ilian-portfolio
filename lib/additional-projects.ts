@@ -58,7 +58,6 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 	{
 		slug: "karu",
 		title: { fr: "Karu", en: "Karu" },
-		featured: true,
 		description: {
 			fr: "Application Windows de replay : capture des dernières minutes de jeu, encodage NVIDIA NVENC et sauvegarde au raccourci. Une bibliothèque locale permet de lire, classer et découper les clips.",
 			en: "Windows replay app: capture the last minutes of gameplay, encode with NVIDIA NVENC and save with a hotkey. A local library lets you play, organize and trim clips.",

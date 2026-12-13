@@ -1,35 +1,27 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, Search, X } from "lucide-react";
-import { ProjectDiagram, hasProjectDiagram } from "@/components/ProjectDiagram";
-import { Link } from "@/lib/navigation";
-import { loc, type ResolvedProject } from "@/lib/projects";
 import {
-	CATEGORIES,
-	presentationFor,
-	type Category,
-} from "@/lib/project-presentation";
+	filterArchiveProjects,
+	type ArchiveCategoryOption,
+	type ArchiveProject,
+} from "@/lib/archive-filter";
+import { Link } from "@/lib/navigation";
+import type { Category } from "@/lib/project-presentation";
 
-export type ArchiveProject = Pick<
-	ResolvedProject,
-	"slug" | "title" | "description" | "techStack" | "status"
->;
-
-const SHOWCASE_SLUGS = [
-	"lab-gns3-data-tricks",
-	"analyse-attaques-mitre",
-	"continuite-supervision",
-	"karu",
-];
+export type { ArchiveProject, ArchiveCategoryOption };
 
 export function ProjectArchive({
 	projects,
+	categories,
 	locale,
+	showcase,
 }: {
 	projects: ArchiveProject[];
+	categories: ArchiveCategoryOption[];
 	locale: string;
+	showcase?: ReactNode;
 }) {
 	const [category, setCategory] = useState<Category | "all">("all");
 	const [query, setQuery] = useState("");
@@ -58,38 +50,11 @@ export function ProjectArchive({
 		return () => document.removeEventListener("keydown", onKeyDown);
 	}, []);
 
-	const normalize = (value: string) =>
-		value
-			.normalize("NFD")
-			.replace(/[\u0300-\u036f]/g, "")
-			.toLowerCase();
-
-	const showcaseProjects = useMemo(
-		() =>
-			SHOWCASE_SLUGS.map((slug) =>
-				projects.find((project) => project.slug === slug),
-			).filter((p): p is ArchiveProject => Boolean(p)),
-		[projects],
-	);
-
 	const showShowcase = category === "all" && query.trim() === "";
 
 	const filtered = useMemo(
-		() =>
-			projects.filter(
-				(project) =>
-					(category === "all" ||
-						presentationFor(project.slug).category === category) &&
-					normalize(
-						[
-							project.title,
-							project.description,
-							...project.techStack,
-							loc(CATEGORIES[presentationFor(project.slug).category], locale),
-						].join(" "),
-					).includes(normalize(query.trim())),
-			),
-		[projects, category, query, locale],
+		() => filterArchiveProjects(projects, category, query),
+		[projects, category, query],
 	);
 
 	const resetFilters = () => {
@@ -100,94 +65,7 @@ export function ProjectArchive({
 
 	return (
 		<div className="page-width">
-			{showShowcase && showcaseProjects.length > 0 && (
-				<section
-					className="bento-showcase"
-					aria-label={en ? "Featured selection" : "Sélection phare"}
-				>
-					<div className="showcase-header">
-						<div>
-							<p className="section-label">
-								{en ? "Featured · Highlights" : "Vitrine · Sélection phare"}
-							</p>
-							<h2>{en ? "Four flagship dossiers" : "Quatre dossiers clés"}</h2>
-						</div>
-					</div>
-					<div className="bento-work-grid">
-						{showcaseProjects.map((project, index) => {
-							const info = presentationFor(project.slug);
-							const isGns3 = project.slug === "lab-gns3-data-tricks";
-							const isDiagram = hasProjectDiagram(project.slug);
-							return (
-								<article key={project.slug} className="bento-card">
-									{(isGns3 || isDiagram) && (
-										<Link
-											href={`/projets/${project.slug}`}
-											className="bento-visual"
-											tabIndex={-1}
-											aria-hidden="true"
-										>
-											{isGns3 ? (
-												<>
-													<Image
-														src="/project-images/lab-gns3.png"
-														alt=""
-														width={1920}
-														height={1080}
-														sizes="(max-width: 768px) 100vw, 45vw"
-													/>
-													<span className="bento-badge">
-														{en ? "Screenshot" : "Capture"}
-													</span>
-												</>
-											) : (
-												<>
-													<ProjectDiagram
-														slug={project.slug}
-														locale={locale}
-														compact
-													/>
-													<span className="bento-badge">
-														{en ? "Diagram" : "Schéma"}
-													</span>
-												</>
-											)}
-										</Link>
-									)}
-									<div className="bento-body">
-										<div className="bento-meta">
-											<p className="case-context">
-												{loc(info.context, locale)}
-											</p>
-											<span className="bento-num" aria-hidden="true">
-												{String(index + 1).padStart(2, "0")}
-											</span>
-										</div>
-										<h3>
-											<Link href={`/projets/${project.slug}`}>
-												{project.title}
-											</Link>
-										</h3>
-										<p className="bento-outcome">{loc(info.outcome, locale)}</p>
-										<div className="bento-footer">
-											<p className="bento-stack">
-												{project.techStack.slice(0, 3).join(" · ")}
-											</p>
-											<Link
-												href={`/projets/${project.slug}`}
-												className="bento-arrow"
-											>
-												{en ? "Dossier" : "Fiche"}
-												<ArrowUpRight size={13} aria-hidden="true" />
-											</Link>
-										</div>
-									</div>
-								</article>
-							);
-						})}
-					</div>
-				</section>
-			)}
+			{showShowcase && showcase}
 
 			<div className="project-toolbar">
 				<label className="search-wrap">
@@ -248,23 +126,18 @@ export function ProjectArchive({
 						<span>{en ? "All" : "Tout"}</span>
 						<span className="filter-count">{projects.length}</span>
 					</button>
-					{(Object.keys(CATEGORIES) as Category[]).map((key) => {
-						const count = projects.filter(
-							(p) => presentationFor(p.slug).category === key,
-						).length;
-						return (
-							<button
-								type="button"
-								key={key}
-								className="filter-button"
-								aria-pressed={category === key}
-								onClick={() => setCategory(key)}
-							>
-								<span>{loc(CATEGORIES[key], locale)}</span>
-								<span className="filter-count">{count}</span>
-							</button>
-						);
-					})}
+					{categories.map((option) => (
+						<button
+							type="button"
+							key={option.key}
+							className="filter-button"
+							aria-pressed={category === option.key}
+							onClick={() => setCategory(option.key)}
+						>
+							<span>{option.label}</span>
+							<span className="filter-count">{option.count}</span>
+						</button>
+					))}
 				</div>
 			</div>
 
@@ -287,9 +160,7 @@ export function ProjectArchive({
 						</span>
 						<div>
 							<div className="row-context">
-								<span>
-									{loc(presentationFor(project.slug).context, locale)}
-								</span>
+								<span>{project.contextLabel}</span>
 								{project.status === "in-progress" && (
 									<span className="row-status">
 										{" / "}
