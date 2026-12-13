@@ -1,0 +1,205 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { createRequire } from "node:module";
+import path from "node:path";
+import { describe, it } from "node:test";
+import { CONTACT } from "@/lib/contact";
+import { PRESENTATION, presentationFor } from "@/lib/project-presentation";
+import { PROJECTS, getProject, requireProject } from "@/lib/projects";
+import {
+	evaluateContrastPairs,
+	loadPaletteFromCss,
+} from "../scripts/check-palettes.mjs";
+
+const ROOT = process.cwd();
+const require = createRequire(import.meta.url);
+
+function walkFiles(dir: string, ext: string): string[] {
+	const out: string[] = [];
+	for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+		const full = path.join(dir, entry.name);
+		if (entry.isDirectory()) {
+			out.push(...walkFiles(full, ext));
+		} else if (entry.name.endsWith(ext)) {
+			out.push(full);
+		}
+	}
+	return out;
+}
+
+function flattenObject(
+	obj: Record<string, unknown>,
+	prefix = "",
+): Map<string, string> {
+	const map = new Map<string, string>();
+	for (const [k, v] of Object.entries(obj)) {
+		const next = prefix ? `${prefix}.${k}` : k;
+		if (v && typeof v === "object" && !Array.isArray(v)) {
+			for (const [ck, cv] of flattenObject(v as Record<string, unknown>, next)) {
+				map.set(ck, cv);
+			}
+		} else {
+			map.set(next, String(v ?? ""));
+		}
+	}
+	return map;
+}
+
+describe("portfolio finite-domain invariants and regression suite", () => {
+	it("PROJECTS and PRESENTATION form a clean bijection with valid bilingual fields", () => {
+		assert.ok(PROJECTS.length > 0);
+		const slugs = PROJECTS.map((p) => p.slug);
+		assert.equal(new Set(slugs).size, slugs.length, "Duplicate project slug");
+
+		for (const slug of slugs) {
+			assert.match(slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+			assert.ok(slug in PRESENTATION, `Missing PRESENTATION entry for ${slug}`);
+			const p = requireProject(slug);
+			assert.ok(p.title.fr.trim().length > 0);
+			assert.ok(p.title.en.trim().length > 0);
+			assert.ok(p.description.fr.trim().length > 0);
+			assert.ok(p.description.en.trim().length > 0);
+			assert.ok(p.techStack.length > 0);
+
+			const pres = presentationFor(slug);
+			assert.ok(pres.context.fr.trim().length > 0);
+			assert.ok(pres.context.en.trim().length > 0);
+			assert.ok(pres.outcome.fr.trim().length > 0);
+			assert.ok(pres.outcome.en.trim().length > 0);
+		}
+
+		for (const key of Object.keys(PRESENTATION)) {
+			assert.ok(getProject(key), `Orphan PRESENTATION key: ${key}`);
+		}
+
+		assert.throws(() => requireProject("non-existent-slug-check"));
+	});
+
+	it("hardcoded slugs on home and projets pages exist in PROJECTS", () => {
+		const homeSrc = fs.readFileSync(
+			path.join(ROOT, "app", "[locale]", "page.tsx"),
+			"utf8",
+		);
+		const projetsSrc = fs.readFileSync(
+			path.join(ROOT, "app", "[locale]", "projets", "page.tsx"),
+			"utf8",
+		);
+
+		for (const m of homeSrc.matchAll(/\/projets\/([a-z0-9-]+)/g)) {
+			assert.ok(getProject(m[1]), `Home references unknown slug: ${m[1]}`);
+		}
+		const selectedBlock = homeSrc.match(/selectedSlugs\s*=\s*\[([\s\S]*?)\]/)?.[1] ?? "";
+		for (const m of selectedBlock.matchAll(/"([a-z0-9-]+)"/g)) {
+			assert.ok(getProject(m[1]), `Home selectedSlugs unknown: ${m[1]}`);
+		}
+		const showcaseBlock =
+			projetsSrc.match(/SHOWCASE_SLUGS\s*=\s*\[([\s\S]*?)\]/)?.[1] ?? "";
+		for (const m of showcaseBlock.matchAll(/"([a-z0-9-]+)"/g)) {
+			assert.ok(getProject(m[1]), `Showcase unknown slug: ${m[1]}`);
+		}
+	});
+
+	it("next.config.js redirects are cycle-free and target valid routes or slugs", async () => {
+		const nextConfig = require(path.join(ROOT, "next.config.js"));
+		const redirects: Array<{ source: string; destination: string; permanent: boolean }> =
+			await nextConfig.redirects();
+		assert.ok(redirects.length > 0);
+
+		const sources = new Set(redirects.map((r) => r.source));
+		for (const r of redirects) {
+			assert.notEqual(r.source, r.destination);
+			assert.equal(sources.has(r.destination), false, `Redirect chain/cycle: ${r.destination}`);
+			const slugMatch = r.destination.match(/^\/:locale\/projets\/([a-z0-9-]+)$/);
+			if (slugMatch) {
+				assert.ok(
+					getProject(slugMatch[1]),
+					`Redirect targets unknown slug: ${slugMatch[1]}`,
+				);
+			}
+		}
+
+		assert.ok(
+			redirects.some(
+				(r) =>
+					r.source === "/:locale/projets/clip-buffer" &&
+					r.destination === "/:locale/projets/karu",
+			),
+		);
+	});
+
+	it("CV PDFs and static images referenced in app/ exist under public/ (085ef51 regression)", () => {
+		for (const cvPath of [CONTACT.cvUrl, CONTACT.cvUrlEn]) {
+			assert.ok(
+				fs.existsSync(path.join(ROOT, "public", cvPath.replace(/^\//, ""))),
+				`Missing CV asset: ${cvPath}`,
+			);
+		}
+
+		for (const tsx of walkFiles(path.join(ROOT, "app"), ".tsx")) {
+			const content = fs.readFileSync(tsx, "utf8");
+			for (const m of content.matchAll(/src="(\/project-images\/[^"]+)"/g)) {
+				const assetPath = path.join(ROOT, "public", m[1].replace(/^\//, ""));
+				assert.ok(fs.existsSync(assetPath), `Missing static image: ${m[1]}`);
+			}
+		}
+	});
+
+	it("palette tokens parsed directly from app/globals.css pass all 13 WCAG ratios (839efec/2955aea)", () => {
+		const palette = loadPaletteFromCss();
+		const results = evaluateContrastPairs(palette);
+		assert.equal(results.length, 13);
+		for (const r of results) {
+			assert.ok(
+				r.pass,
+				`Contrast failure for ${r.label}: ${r.ratio.toFixed(2)}:1 < ${r.min}:1`,
+			);
+		}
+	});
+
+	it("messages/fr.json and messages/en.json have exact key parity and non-empty values", () => {
+		const fr = flattenObject(
+			JSON.parse(fs.readFileSync(path.join(ROOT, "messages", "fr.json"), "utf8")),
+		);
+		const en = flattenObject(
+			JSON.parse(fs.readFileSync(path.join(ROOT, "messages", "en.json"), "utf8")),
+		);
+		assert.deepEqual([...fr.keys()].sort(), [...en.keys()].sort());
+		for (const [k, v] of [...fr.entries(), ...en.entries()]) {
+			assert.ok(v.trim().length > 0, `Empty translation value for ${k}`);
+		}
+	});
+
+	it("Next 16 async params, root 404 fonts, Next 16 version, and Cursor removal hold (e6e84c4/c0d5092/411bc29)", () => {
+		for (const tsx of walkFiles(path.join(ROOT, "app", "[locale]"), ".tsx")) {
+			const content = fs.readFileSync(tsx, "utf8");
+			if (content.includes("params:") || content.includes("params,")) {
+				assert.match(
+					content,
+					/params:\s*Promise<\{/,
+					`Expected Next 16 async Promise params in ${path.relative(ROOT, tsx)}`,
+				);
+			}
+		}
+
+		const rootNotFound = fs.readFileSync(
+			path.join(ROOT, "app", "not-found.tsx"),
+			"utf8",
+		);
+		const localeLayout = fs.readFileSync(
+			path.join(ROOT, "app", "[locale]", "layout.tsx"),
+			"utf8",
+		);
+		for (const fontName of [
+			"Plus_Jakarta_Sans",
+			"Instrument_Serif",
+			"IBM_Plex_Mono",
+		]) {
+			assert.ok(rootNotFound.includes(fontName), `Missing ${fontName} in app/not-found.tsx`);
+			assert.ok(localeLayout.includes(fontName), `Missing ${fontName} in app/[locale]/layout.tsx`);
+		}
+
+		const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
+		assert.ok(String(pkg.dependencies.next).startsWith("16."));
+		assert.equal(fs.existsSync(path.join(ROOT, ".cursor")), false);
+	});
+});

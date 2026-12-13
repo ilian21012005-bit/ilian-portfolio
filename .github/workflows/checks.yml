@@ -20,6 +20,9 @@ jobs:
       - run: npx next typegen
       - run: npx tsc --noEmit
       - run: npm run lint
+      - run: npm test
+      - run: npm run check:palettes
+      - run: npm run audit:slop -- --strict
       - run: npm run build
       - name: Vérifier les routes sur le build
         run: |

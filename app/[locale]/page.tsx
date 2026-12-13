@@ -7,7 +7,7 @@ import { ProjectDiagram } from "@/components/ProjectDiagram";
 import { CONTACT } from "@/lib/contact";
 import { Link } from "@/lib/navigation";
 import { presentationFor } from "@/lib/project-presentation";
-import { getProject, loc, resolveProject } from "@/lib/projects";
+import { loc, requireProject, resolveProject } from "@/lib/projects";
 import { localizedAlternates } from "@/lib/site";
 
 export async function generateMetadata({
@@ -43,7 +43,7 @@ export default async function Home({
 		"lab-kubernetes-minikube",
 	];
 	const projects = selectedSlugs.map((slug) =>
-		resolveProject(getProject(slug)!, locale),
+		resolveProject(requireProject(slug), locale),
 	);
 
 	const signals = [
