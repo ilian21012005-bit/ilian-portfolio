@@ -49,11 +49,11 @@ export async function generateMetadata({
 	const { locale } = await params;
 	const en = locale === "en";
 	const title = en
-		? "Ilian — Systems, networks & software"
-		: "Ilian — Systèmes, réseaux & développement";
+		? "Ilian El Bouazzaoui Prieur — SOC, Systems & Network Intern"
+		: "Ilian El Bouazzaoui Prieur — Stage SOC, Systèmes & Réseaux";
 	const description = en
-		? "Ilian El Bouazzaoui Prieur, third-year Computer Science student at Paris-Saclay. Networking, cybersecurity, Windows apps and automation. Internship January–May 2027."
-		: "Ilian El Bouazzaoui Prieur, étudiant en BUT 3 Informatique à Paris-Saclay. Projets réseaux, cybersécurité, applications Windows et automatisation. Stage janvier–mai 2027.";
+		? "Paris-Saclay CS student, former Data-Tricks infra & security intern. GNS3/IPsec, MITRE ATT&CK, Suricata & Grafana projects. Seeking Jan–May 2027 internship."
+		: "BUT 3 Informatique (Paris-Saclay), ex-stagiaire infra/sécu chez Data-Tricks. Projets GNS3/IPsec, MITRE ATT&CK, Suricata, Grafana. Stage jan.–mai 2027.";
 
 	return {
 		metadataBase: new URL(SITE_URL),
@@ -74,14 +74,19 @@ export async function generateMetadata({
 			locale: en ? "en_GB" : "fr_FR",
 			images: [
 				{
-					url: "/opengraph-image",
+					url: `/${locale}/opengraph-image`,
 					width: 1200,
 					height: 630,
-					alt: "Ilian — Portfolio",
+					alt: title,
 				},
 			],
 		},
-		twitter: { card: "summary_large_image", images: ["/twitter-image"] },
+		twitter: {
+			card: "summary_large_image",
+			title,
+			description,
+			images: [`/${locale}/twitter-image`],
+		},
 		robots: { index: true, follow: true },
 	};
 }
@@ -97,17 +102,48 @@ export default async function RootLayout({
 	if (!["fr", "en"].includes(locale)) notFound();
 	setRequestLocale(locale);
 	const messages = await getMessages();
+	const en = locale === "en";
 	const person = {
 		"@context": "https://schema.org",
 		"@type": "Person",
+		"@id": `${SITE_URL}/#person`,
 		name: CONTACT.name,
 		url: `${SITE_URL}/${locale}`,
+		jobTitle: en
+			? "Third-year Computer Science student — SOC, Systems & Network Intern candidate"
+			: "Étudiant BUT 3 Informatique — Candidat stage SOC, Systèmes & Réseaux",
+		description: en
+			? "Third-year Computer Science student at Université Paris-Saclay (IUT d’Orsay) and former infrastructure & security intern at Data-Tricks (fintech). Seeking a 4-month internship (18 Jan – 14 May 2027) in Île-de-France."
+			: "Étudiant en BUT 3 Informatique à l’Université Paris-Saclay (IUT d’Orsay) et ex-stagiaire infrastructure & sécurité chez Data-Tricks (fintech). À la recherche d’un stage de 4 mois (18 jan. – 14 mai 2027) en Île-de-France.",
+		homeLocation: {
+			"@type": "Place",
+			name: "Île-de-France, France",
+		},
+		knowsLanguage: ["fr", "en"],
 		sameAs: [CONTACT.githubUrl, CONTACT.linkedinUrl],
 		affiliation: {
 			"@type": "CollegeOrUniversity",
 			name: "Université Paris-Saclay — IUT d’Orsay",
 		},
-		knowsAbout: ["Computer networks", "Cybersecurity", "Software development"],
+		knowsAbout: [
+			"VLAN",
+			"IPsec IKEv2",
+			"GNS3",
+			"MikroTik RouterOS",
+			"Active Directory",
+			"Wireshark",
+			"MITRE ATT&CK",
+			"Suricata",
+			"Prometheus",
+			"Grafana",
+			"Nagios",
+			"Linux",
+			"Windows Server",
+			"Python",
+			"C#",
+			"Docker",
+			"Kubernetes",
+		],
 	};
 
 	return (

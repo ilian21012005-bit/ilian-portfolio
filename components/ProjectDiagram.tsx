@@ -6,6 +6,10 @@ const DIAGRAM_SLUGS = new Set([
 	"lab-active-directory",
 	"lab-kubernetes-minikube",
 	"karu",
+	"vaultdesk",
+	"snapvault",
+	"serveur-bots-fedora",
+	"lab-gns3-data-tricks",
 ]);
 
 export function hasProjectDiagram(slug: string): boolean {
@@ -68,6 +72,46 @@ const DIAGRAM_META: Record<string, DiagramMeta> = {
 			en: "Software architecture diagram of Karu from screen capture to LibVLC library",
 		},
 	},
+	vaultdesk: {
+		caption: {
+			fr: "Schéma d’architecture · Coffre local chiffré : interface 127.0.0.1, extraction PDF sous bwrap, index SQLite FTS5 en RAM et chiffrement Argon2id + AES-256-GCM.",
+			en: "Architecture diagram · Local encrypted vault: 127.0.0.1 UI, sandboxed PDF extraction via bwrap, RAM-only SQLite FTS5 and Argon2id + AES-256-GCM.",
+		},
+		ariaLabel: {
+			fr: "Schéma d’architecture de VaultDesk entre interface locale, bac à sable bwrap, SQLite en mémoire et chiffrement Argon2id AES-256-GCM",
+			en: "Architecture diagram of VaultDesk from local UI through bwrap sandbox and RAM SQLite to Argon2id AES-256-GCM",
+		},
+	},
+	snapvault: {
+		caption: {
+			fr: "Schéma d’architecture · Sauvegarde CAS sans démon : filtrage source, découpage Gear CDC, stockage dédupliqué SHA-256 + zlib et contrôle anti-bitrot.",
+			en: "Architecture diagram · Daemonless CAS backup: source ignore filtering, Gear CDC chunking, SHA-256 + zlib deduplicated store and anti-bitrot verification.",
+		},
+		ariaLabel: {
+			fr: "Schéma d’architecture de SnapVault de la source au stockage adressable par contenu SHA-256 et à la restauration",
+			en: "Architecture diagram of SnapVault from source files to SHA-256 CAS storage and restore",
+		},
+	},
+	"serveur-bots-fedora": {
+		caption: {
+			fr: "Schéma d’architecture · Infrastructure Fedora : unités systemd --user, cockpit d’exploitation local :8766, exposition Tailscale, bot Telegram et sauvegardes GPG.",
+			en: "Architecture diagram · Fedora operations stack: systemd --user units, local ops cockpit :8766, Tailscale, Telegram bot and GPG backups.",
+		},
+		ariaLabel: {
+			fr: "Schéma d’architecture du serveur de bots Fedora reliant systemd, Ops Cockpit, Tailscale, Telegram et sauvegardes GPG",
+			en: "Architecture diagram of the Fedora bot server linking systemd, Ops Cockpit, Tailscale, Telegram and GPG backups",
+		},
+	},
+	"lab-gns3-data-tricks": {
+		caption: {
+			fr: "Schéma d’architecture · Lab GNS3 multi-sites : segmentation VLAN France et Tunisie, tunnel WAN IPsec IKEv2 sur MikroTik CHR, cloud et inventaire GLPI.",
+			en: "Architecture diagram · Multi-site GNS3 lab: France and Tunisia VLANs, WAN IPsec IKEv2 tunnel on MikroTik CHR, cloud and GLPI inventory.",
+		},
+		ariaLabel: {
+			fr: "Schéma d’architecture réseau du lab GNS3 reliant les VLAN France, le tunnel IPsec IKEv2, les VLAN Tunisie, le cloud et GLPI",
+			en: "Network architecture diagram of the GNS3 lab connecting France VLANs, IPsec IKEv2 WAN, Tunisia VLANs, Cloud and GLPI",
+		},
+	},
 };
 
 function NodeBox({
@@ -79,6 +123,7 @@ function NodeBox({
 	title,
 	sub,
 	accent = false,
+	titleSize = 13.5,
 }: {
 	x: number;
 	y: number;
@@ -88,6 +133,7 @@ function NodeBox({
 	title: string;
 	sub: string;
 	accent?: boolean;
+	titleSize?: number;
 }) {
 	return (
 		<g>
@@ -109,7 +155,7 @@ function NodeBox({
 				fill={accent ? "var(--ink-accent)" : "var(--ink-line)"}
 			/>
 			<text
-				x={x + 12}
+				x={x + 10}
 				y={y + 22}
 				fill={accent ? "var(--ink-accent)" : "var(--ink-muted)"}
 				fontFamily="var(--font-mono), ui-monospace, monospace"
@@ -119,17 +165,17 @@ function NodeBox({
 				{eyebrow}
 			</text>
 			<text
-				x={x + 12}
+				x={x + 10}
 				y={y + 45}
 				fill="var(--ink-fg)"
 				fontFamily="var(--font-sans), system-ui, sans-serif"
-				fontSize="13.5"
+				fontSize={String(titleSize)}
 				fontWeight="600"
 			>
 				{title}
 			</text>
 			<text
-				x={x + 12}
+				x={x + 10}
 				y={y + 66}
 				fill="var(--ink-muted)"
 				fontFamily="var(--font-mono), ui-monospace, monospace"
@@ -543,6 +589,318 @@ function renderDiagramBody(slug: string, en: boolean): ReactNode {
 						{en
 							? "ROLLING MEMORY BUFFER → LOCAL CLIP SAVE → BUILT-IN LIBRARY"
 							: "MÉMOIRE TAMPON GLISSANTE → SAUVEGARDE LOCALE → BIBLIOTHÈQUE"}
+					</text>
+				</>
+			);
+		case "vaultdesk":
+			return (
+				<>
+					<text
+						x="24"
+						y="30"
+						fill="var(--ink-muted)"
+						fontFamily="var(--font-mono), ui-monospace, monospace"
+						fontSize="10"
+						letterSpacing="0.1em"
+					>
+						{en
+							? "LOCAL VAULT // SANDBOXED & ENCRYPTED"
+							: "COFFRE LOCAL // ISOLÉ & CHIFFRÉ"}
+					</text>
+					<NodeBox
+						x={24}
+						y={72}
+						w={134}
+						h={92}
+						eyebrow="01 / ACCESS"
+						title="CLI / 127.0.0.1"
+						sub="Starlette · CSP"
+						titleSize={12.5}
+					/>
+					<ArrowH x1={158} x2={172} y={118} />
+					<NodeBox
+						x={172}
+						y={72}
+						w={108}
+						h={92}
+						eyebrow="02 / SANDBOX"
+						title="bwrap + PDF"
+						sub="prlimit"
+						titleSize={12}
+					/>
+					<ArrowH x1={280} x2={294} y={118} />
+					<NodeBox
+						x={294}
+						y={72}
+						w={134}
+						h={92}
+						eyebrow="03 / INDEX"
+						title="RAM SQLite FTS5"
+						sub="serialize / mem"
+						titleSize={12}
+					/>
+					<ArrowH x1={428} x2={442} y={118} />
+					<NodeBox
+						x={442}
+						y={72}
+						w={174}
+						h={92}
+						eyebrow="04 / CRYPTO"
+						title="Argon2id + AES-256-GCM"
+						sub="HKDF-SHA256 subkeys"
+						accent
+						titleSize={11.5}
+					/>
+					<line
+						x1="24"
+						y1="208"
+						x2="616"
+						y2="208"
+						stroke="var(--ink-line)"
+						strokeWidth="1"
+					/>
+					<text
+						x="24"
+						y="234"
+						fill="var(--ink-muted)"
+						fontFamily="var(--font-mono), ui-monospace, monospace"
+						fontSize="10.5"
+					>
+						HMAC-SHA256 AUDIT.JSONL · PORTABLE ENCRYPTED BACKUP
+					</text>
+				</>
+			);
+		case "snapvault":
+			return (
+				<>
+					<text
+						x="24"
+						y="30"
+						fill="var(--ink-muted)"
+						fontFamily="var(--font-mono), ui-monospace, monospace"
+						fontSize="10"
+						letterSpacing="0.1em"
+					>
+						{en
+							? "CAS BACKUP ENGINE // CONTENT-ADDRESSED"
+							: "SAUVEGARDE CAS // ADRESSAGE PAR CONTENU"}
+					</text>
+					<NodeBox
+						x={24}
+						y={72}
+						w={126}
+						h={92}
+						eyebrow="01 / SCAN"
+						title="Source + Ignore"
+						sub=".snapvaultignore"
+						titleSize={12}
+					/>
+					<ArrowH x1={150} x2={164} y={118} />
+					<NodeBox
+						x={164}
+						y={72}
+						w={134}
+						h={92}
+						eyebrow="02 / CHUNK"
+						title="Gear CDC 64-512K"
+						sub="64-bit rolling"
+						titleSize={12}
+					/>
+					<ArrowH x1={298} x2={312} y={118} />
+					<NodeBox
+						x={312}
+						y={72}
+						w={140}
+						h={92}
+						eyebrow="03 / STORE"
+						title="CAS SHA-256 + zlib"
+						sub="Atomic fsync 0600"
+						accent
+						titleSize={11.5}
+					/>
+					<ArrowH x1={452} x2={466} y={118} />
+					<NodeBox
+						x={466}
+						y={72}
+						w={150}
+						h={92}
+						eyebrow="04 / OPS"
+						title="Verify / GFS / Restore"
+						sub="CLI · Web UI"
+						titleSize={11.5}
+					/>
+					<line
+						x1="24"
+						y1="208"
+						x2="616"
+						y2="208"
+						stroke="var(--ink-line)"
+						strokeWidth="1"
+					/>
+					<text
+						x="24"
+						y="234"
+						fill="var(--ink-muted)"
+						fontFamily="var(--font-mono), ui-monospace, monospace"
+						fontSize="10.5"
+					>
+						STDLIB ONLY · ZERO DAEMON · ANTI-BITROT SCRUB
+					</text>
+				</>
+			);
+		case "serveur-bots-fedora":
+			return (
+				<>
+					<text
+						x="24"
+						y="30"
+						fill="var(--ink-muted)"
+						fontFamily="var(--font-mono), ui-monospace, monospace"
+						fontSize="10"
+						letterSpacing="0.1em"
+					>
+						{en
+							? "FEDORA WORKSTATION // OPERATIONS STACK"
+							: "SERVEUR FEDORA // PILE D’EXPLOITATION"}
+					</text>
+					<NodeBox
+						x={24}
+						y={72}
+						w={130}
+						h={92}
+						eyebrow="01 / UNITS"
+						title="systemd --user"
+						sub="Services · Timers"
+						titleSize={12}
+					/>
+					<ArrowH x1={154} x2={168} y={118} />
+					<NodeBox
+						x={168}
+						y={72}
+						w={146}
+						h={92}
+						eyebrow="02 / CONTROL"
+						title="Ops Cockpit :8766"
+						sub="SQLite WAL · Logs"
+						accent
+						titleSize={12}
+					/>
+					<ArrowH x1={314} x2={328} y={118} />
+					<NodeBox
+						x={328}
+						y={72}
+						w={156}
+						h={92}
+						eyebrow="03 / REMOTE"
+						title="Tailscale + Telegram"
+						sub="Serve · HTTP-first"
+						titleSize={11.5}
+					/>
+					<ArrowH x1={484} x2={498} y={118} />
+					<NodeBox
+						x={498}
+						y={72}
+						w={118}
+						h={92}
+						eyebrow="04 / ARCHIVE"
+						title="GPG Backups"
+						sub="Encrypted dump"
+						titleSize={12}
+					/>
+					<line
+						x1="24"
+						y1="208"
+						x2="616"
+						y2="208"
+						stroke="var(--ink-line)"
+						strokeWidth="1"
+					/>
+					<text
+						x="24"
+						y="234"
+						fill="var(--ink-muted)"
+						fontFamily="var(--font-mono), ui-monospace, monospace"
+						fontSize="10.5"
+					>
+						DECOUPLED MULTI-REPO OPS · SQLITE WAL · TIMERS
+					</text>
+				</>
+			);
+		case "lab-gns3-data-tricks":
+			return (
+				<>
+					<text
+						x="24"
+						y="30"
+						fill="var(--ink-muted)"
+						fontFamily="var(--font-mono), ui-monospace, monospace"
+						fontSize="10"
+						letterSpacing="0.1em"
+					>
+						{en
+							? "DATA-TRICKS // MULTI-SITE GNS3 TOPOLOGY"
+							: "DATA-TRICKS // TOPOLOGIE GNS3 MULTI-SITES"}
+					</text>
+					<NodeBox
+						x={24}
+						y={72}
+						w={130}
+						h={92}
+						eyebrow="01 / SITE FR"
+						title="France VLANs"
+						sub="LAN · Segmentation"
+						titleSize={12.5}
+					/>
+					<ArrowH x1={154} x2={168} y={118} />
+					<NodeBox
+						x={168}
+						y={72}
+						w={154}
+						h={92}
+						eyebrow="02 / TUNNEL"
+						title="WAN / IPsec IKEv2"
+						sub="MikroTik CHR · ACL"
+						accent
+						titleSize={12}
+					/>
+					<ArrowH x1={322} x2={336} y={118} />
+					<NodeBox
+						x={336}
+						y={72}
+						w={136}
+						h={92}
+						eyebrow="03 / SITE TN"
+						title="Tunisia VLANs"
+						sub="Inter-VLAN · NAT"
+						titleSize={12.5}
+					/>
+					<ArrowH x1={472} x2={486} y={118} />
+					<NodeBox
+						x={486}
+						y={72}
+						w={130}
+						h={92}
+						eyebrow="04 / ASSETS"
+						title="Cloud + GLPI"
+						sub="Docker · Agent"
+						titleSize={12.5}
+					/>
+					<line
+						x1="24"
+						y1="208"
+						x2="616"
+						y2="208"
+						stroke="var(--ink-line)"
+						strokeWidth="1"
+					/>
+					<text
+						x="24"
+						y="234"
+						fill="var(--ink-muted)"
+						fontFamily="var(--font-mono), ui-monospace, monospace"
+						fontSize="10.5"
+					>
+						HR &amp; MGMT ISOLATION · 14/14 IPSEC CHECKS PASSED
 					</text>
 				</>
 			);

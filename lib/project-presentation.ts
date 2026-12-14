@@ -29,45 +29,56 @@ export const PRESENTATION: Record<string, ProjectPresentation> = {
 			en: "A Roblox laboratory with isolated rules and progressive validation.",
 		},
 	},
-	"bot-recherche-offres": {
-		category: "automation",
+	vaultdesk: {
+		category: "security",
 		context: {
-			fr: "Projet personnel · Veille & candidatures",
-			en: "Personal project · Job monitoring",
+			fr: "Projet personnel · Coffre local & finance",
+			en: "Personal project · Local vault & finance",
 		},
 		outcome: {
-			fr: "Rassembler les offres et suivre chaque étape.",
-			en: "Aggregate offers and track each step.",
+			fr: "Coffre local chiffré sans cloud ni démon : AES-256-GCM, Argon2id, sous-clés HKDF-SHA256, SQLite FTS5 en RAM et parsing PDF isolé sous Bubblewrap.",
+			en: "Local encrypted vault with no cloud or daemon: AES-256-GCM, Argon2id, HKDF-SHA256 subkeys, RAM-only SQLite FTS5 and Bubblewrap-sandboxed PDF parsing.",
 		},
 	},
-	"copilote-hellowork": {
-		category: "automation",
+	snapvault: {
+		category: "infrastructure",
 		context: {
-			fr: "Projet personnel · Automatisation navigateur",
-			en: "Personal project · Browser automation",
+			fr: "Projet personnel · Stockage & sauvegarde",
+			en: "Personal project · Storage & backup",
 		},
 		outcome: {
-			fr: "Des alertes mail à une file de candidatures traçable.",
-			en: "From email alerts to a traceable application queue.",
+			fr: "Moteur de sauvegarde dédupliqué (Gear CDC, SHA-256, écritures atomiques, contrôle anti-bitrot) écrit uniquement avec la bibliothèque standard Python 3.12+.",
+			en: "Deduplicated backup engine (Gear CDC, SHA-256, atomic writes, anti-bitrot scrub) built solely on the Python 3.12+ standard library.",
+		},
+	},
+	"career-copilot-fr": {
+		category: "automation",
+		context: {
+			fr: "Projet personnel · Open source (AGPL-3.0)",
+			en: "Personal project · Open source (AGPL-3.0)",
+		},
+		outcome: {
+			fr: "Trouver, classer et suivre ses candidatures de stage ou d’alternance en local, sans envoyer ses données à un tiers.",
+			en: "Find, rank and track internship or apprenticeship applications locally, without sending personal data to third parties.",
 		},
 	},
 	"sites-commerces": {
 		category: "automation",
 		context: { fr: "Projet personnel · I&K", en: "Personal project · I&K" },
 		outcome: {
-			fr: "Qualifier les pistes et conserver la source de chaque contact.",
-			en: "Qualify leads and retain each contact’s source.",
+			fr: "Suivre la prospection de commerces locaux et présenter 8 exemples de sites vitrines rapides en ligne.",
+			en: "Track local business prospecting and showcase 8 fast, accessible sample websites online.",
 		},
 	},
 	"serveur-bots-fedora": {
 		category: "infrastructure",
 		context: {
-			fr: "Infrastructure personnelle · Linux",
-			en: "Personal infrastructure · Linux",
+			fr: "Infrastructure personnelle · Linux / Fedora",
+			en: "Personal infrastructure · Linux / Fedora",
 		},
 		outcome: {
-			fr: "Exploiter les bots avec systemd et une commande de contrôle.",
-			en: "Operate bots with systemd and a control command.",
+			fr: "Faire tourner, surveiller et sauvegarder des scripts automatisés sur un mini-serveur Linux accessible à distance sans port public.",
+			en: "Run, monitor and back up automated scripts on a personal Linux server reachable remotely without opening public ports.",
 		},
 	},
 	"lab-gns3-data-tricks": {
@@ -77,8 +88,8 @@ export const PRESENTATION: Record<string, ProjectPresentation> = {
 			en: "Infrastructure & security internship · Data-Tricks · 2026",
 		},
 		outcome: {
-			fr: "3 sites segmentés par VLAN sous GNS3, VPN IPsec IKEv2 validé par 14 contrôles.",
-			en: "3 VLAN-segmented sites in GNS3, IPsec IKEv2 VPN validated across 14 checks.",
+			fr: "Relier trois sites d’entreprise dans un réseau simulé tout en isolant les services sensibles (RH, administration).",
+			en: "Connect three company sites in a simulated network while keeping sensitive departments (HR, admin) isolated.",
 		},
 	},
 	"analyse-attaques-mitre": {
@@ -88,8 +99,8 @@ export const PRESENTATION: Record<string, ProjectPresentation> = {
 			en: "Cybersecurity coursework (R5B09) · Year 3",
 		},
 		outcome: {
-			fr: "Qualification d’attaques sur captures pcap, mapping MITRE ATT&CK et règles Suricata.",
-			en: "Attack triage from pcap captures, MITRE ATT&CK mapping and Suricata rules.",
+			fr: "Analyse de captures PCAP sous Wireshark (scan ARP T1046, force brute FTP, backdoor vsFTPd), mapping MITRE ATT&CK et rédaction de règles Suricata.",
+			en: "PCAP investigation in Wireshark (ARP sweep T1046, FTP brute force, vsFTPd backdoor), MITRE ATT&CK mapping and Suricata detection rules.",
 		},
 	},
 	"lab-active-directory": {
@@ -99,8 +110,8 @@ export const PRESENTATION: Record<string, ProjectPresentation> = {
 			en: "Complex services lab (R5B06) · Year 3",
 		},
 		outcome: {
-			fr: "Domaine Windows Server 2022 (AD DS, DNS, LDAP), structure d’OU et durcissement GPO.",
-			en: "Windows Server 2022 domain (AD DS, DNS, LDAP), OU structure and GPO hardening.",
+			fr: "Mettre en place un annuaire d’entreprise Windows pour gérer les comptes utilisateurs, les postes et les règles de sécurité.",
+			en: "Set up a Windows enterprise directory to manage user accounts, workstations and security policies.",
 		},
 	},
 	"continuite-supervision": {
@@ -110,8 +121,8 @@ export const PRESENTATION: Record<string, ProjectPresentation> = {
 			en: "Continuity & monitoring lab (R5B08) · Year 3",
 		},
 		outcome: {
-			fr: "Analyse RTO/RPO et alertes Prometheus/Grafana sur le débit sortant pour détecter l’exfiltration.",
-			en: "RTO/RPO risk analysis and Prometheus/Grafana egress alerts to detect exfiltration.",
+			fr: "Définition RTO/RPO et pile Prometheus / Grafana / Nagios avec alertes PromQL calibrées pour détecter une exfiltration avant chiffrement.",
+			en: "RTO/RPO planning and Prometheus / Grafana / Nagios stack with PromQL alerts tuned to catch data exfiltration before encryption.",
 		},
 	},
 	"lab-kubernetes-minikube": {
@@ -121,8 +132,8 @@ export const PRESENTATION: Record<string, ProjectPresentation> = {
 			en: "Advanced virtualization lab (R5A09) · Year 3",
 		},
 		outcome: {
-			fr: "Déploiement nginx sous Minikube, exposition NodePort et mise à l’échelle par ReplicaSet.",
-			en: "Nginx deployment on Minikube, NodePort exposure and ReplicaSet scaling.",
+			fr: "Déployer un service web en conteneurs et ajuster automatiquement le nombre d’instances selon la charge.",
+			en: "Deploy a containerized web service and scale the number of running instances.",
 		},
 	},
 	karu: {
@@ -181,8 +192,8 @@ export const PRESENTATION: Record<string, ProjectPresentation> = {
 		category: "games",
 		context: { fr: "Projet d’équipe · SAE S5", en: "Team project · Year 3" },
 		outcome: {
-			fr: "Une aventure à deux, des énigmes et un état partagé.",
-			en: "A two-player adventure with puzzles and shared state.",
+			fr: "Une aventure coopérative à deux joueurs (ou en solo hors ligne) à travers quatre mondes d’énigmes.",
+			en: "A two-player co-op (or offline solo) puzzle adventure across four worlds.",
 		},
 	},
 	"reseau-securise-entreprise": {
@@ -192,8 +203,8 @@ export const PRESENTATION: Record<string, ProjectPresentation> = {
 			en: "Academic team project · Coursework",
 		},
 		outcome: {
-			fr: "Simulation réseau d’entreprise sous Marionnet, inspection Wireshark et outillage C.",
-			en: "Simulated enterprise network in Marionnet, Wireshark inspection and C tooling.",
+			fr: "Construire et vérifier une maquette complète de réseau d’entreprise avec outils d’analyse réseau.",
+			en: "Build and test a simulated enterprise network with traffic inspection and C tooling.",
 		},
 	},
 	"plateforme-universitaire-sae-s3": {

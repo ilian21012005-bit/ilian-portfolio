@@ -149,54 +149,41 @@ export default async function ProjectDetail({
 					</aside>
 
 					<div className="detail-main">
-						{slug === "dreamshift-bureau" && (
+						{p.media && p.media.length > 0 && (
 							<figure className="detail-figure">
 								<Image
-									src="/project-images/dreamshift-bureau.jpg"
-									alt={
-										en
-											? "Workstations in the OrbisCorp office environment in Dreamshift Bureau."
-											: "Postes de travail dans l’environnement de bureaux OrbisCorp de Dreamshift Bureau."
-									}
-									width={1566}
-									height={609}
+									src={p.media[0].src}
+									alt={p.media[0].alt}
+									width={p.media[0].width}
+									height={p.media[0].height}
 									sizes="(max-width: 900px) 100vw, 820px"
 									className="h-auto w-full"
 									priority
 								/>
-								<figcaption>
-									{en
-										? "Roblox development screenshot · October 2026 · Work in progress."
-										: "Capture de développement Roblox · Octobre 2026 · Projet en cours."}
-								</figcaption>
-							</figure>
-						)}
-
-						{slug === "lab-gns3-data-tricks" && (
-							<figure className="detail-figure">
-								<Image
-									src="/project-images/lab-gns3.png"
-									alt={
-										en
-											? "GNS3 screenshot showing the simulated France, Tunisia and cloud network topology."
-											: "Capture GNS3 de la topologie réseau simulée reliant la France, la Tunisie et le cloud."
-									}
-									width={1920}
-									height={1080}
-									sizes="(max-width: 900px) 100vw, 820px"
-									className="h-auto w-full"
-									priority
-								/>
-								<figcaption>
-									{en
-										? "GNS3 lab screenshot · June 2026"
-										: "Capture du lab GNS3 · Juin 2026"}
-								</figcaption>
+								<figcaption>{p.media[0].caption}</figcaption>
 							</figure>
 						)}
 
 						{hasProjectDiagram(slug) && (
 							<ProjectDiagram slug={slug} locale={locale} />
+						)}
+
+						{p.media && p.media.length > 1 && (
+							<div className="detail-gallery">
+								{p.media.slice(1).map((item) => (
+									<figure key={item.src} className="detail-figure">
+										<Image
+											src={item.src}
+											alt={item.alt}
+											width={item.width}
+											height={item.height}
+											sizes="(max-width: 767px) 100vw, 400px"
+											className="h-auto w-full"
+										/>
+										<figcaption>{item.caption}</figcaption>
+									</figure>
+								))}
+							</div>
 						)}
 
 						{logos[slug] && (
@@ -224,6 +211,10 @@ export default async function ProjectDetail({
 							"lab-gns3-data-tricks",
 							"analyse-attaques-mitre",
 							"karu",
+							"vaultdesk",
+							"snapvault",
+							"career-copilot-fr",
+							"continuite-supervision",
 						].includes(slug) ? (
 							<CaseStudy project={p} locale={locale} />
 						) : (

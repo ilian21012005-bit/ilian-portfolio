@@ -14,6 +14,16 @@ const nextConfig = {
 				permanent: true,
 			},
 			{
+				source: "/:locale/projets/bot-recherche-offres",
+				destination: "/:locale/projets/career-copilot-fr",
+				permanent: true,
+			},
+			{
+				source: "/:locale/projets/copilote-hellowork",
+				destination: "/:locale/projets/career-copilot-fr",
+				permanent: true,
+			},
+			{
 				source: "/:locale/arsenal",
 				destination: "/:locale/a-propos",
 				permanent: true,

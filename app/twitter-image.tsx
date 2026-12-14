@@ -1,11 +1,15 @@
-import OpenGraphImage from "./opengraph-image";
+import {
+	OG_IMAGE_CONTENT_TYPE,
+	OG_IMAGE_SIZE,
+	renderPortfolioOgImage,
+} from "@/lib/og-image";
 
 export const runtime = "edge";
-export const alt = "Portfolio Ilian";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const alt =
+	"Ilian El Bouazzaoui Prieur — Stage SOC, Systèmes & Réseaux";
+export const size = OG_IMAGE_SIZE;
+export const contentType = OG_IMAGE_CONTENT_TYPE;
 
 export default function TwitterImage() {
-  return OpenGraphImage();
+	return renderPortfolioOgImage("fr");
 }
-

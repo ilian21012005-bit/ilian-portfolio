@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { setRequestLocale } from "next-intl/server";
+import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { PageLayout } from "@/components/PageLayout";
 import { ProjectDiagram } from "@/components/ProjectDiagram";
 import { CONTACT } from "@/lib/contact";
 import { Link } from "@/lib/navigation";
 import { presentationFor } from "@/lib/project-presentation";
-import { loc, requireProject, resolveProject } from "@/lib/projects";
-import { localizedAlternates } from "@/lib/site";
+import { PROJECTS, loc, requireProject, resolveProject } from "@/lib/projects";
+import { SITE_URL, localizedAlternates } from "@/lib/site";
 
 export async function generateMetadata({
 	params,
@@ -20,8 +21,8 @@ export async function generateMetadata({
 		title: {
 			absolute:
 				locale === "en"
-					? "Ilian — Systems, networks & software"
-					: "Ilian — Systèmes, réseaux & développement",
+					? "Ilian El Bouazzaoui Prieur — SOC, Systems & Network Intern"
+					: "Ilian El Bouazzaoui Prieur — Stage SOC, Systèmes & Réseaux",
 		},
 		alternates: localizedAlternates(locale),
 	};
@@ -39,12 +40,38 @@ export default async function Home({
 	const selectedSlugs = [
 		"analyse-attaques-mitre",
 		"continuite-supervision",
-		"lab-active-directory",
-		"lab-kubernetes-minikube",
+		"vaultdesk",
+		"snapvault",
 	];
 	const projects = selectedSlugs.map((slug) =>
 		resolveProject(requireProject(slug), locale),
 	);
+	const featuredCase = resolveProject(
+		requireProject("lab-gns3-data-tricks"),
+		locale,
+	);
+	const profileJsonLd = {
+		"@context": "https://schema.org",
+		"@type": "ProfilePage",
+		url: `${SITE_URL}/${locale}`,
+		inLanguage: en ? "en" : "fr",
+		mainEntity: { "@id": `${SITE_URL}/#person` },
+		hasPart: {
+			"@type": "ItemList",
+			itemListElement: [featuredCase, ...projects].map((project, index) => ({
+				"@type": "ListItem",
+				position: index + 1,
+				item: {
+					"@type": "CreativeWork",
+					name: project.title,
+					url: `${SITE_URL}/${locale}/projets/${project.slug}`,
+					description: loc(presentationFor(project.slug).outcome, locale),
+					keywords: project.techStack.join(", "),
+					author: { "@id": `${SITE_URL}/#person` },
+				},
+			})),
+		},
+	};
 
 	const signals = [
 		{
@@ -71,6 +98,12 @@ export default async function Home({
 
 	return (
 		<PageLayout>
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{
+					__html: JSON.stringify(profileJsonLd).replace(/</g, "\\u003c"),
+				}}
+			/>
 			<div className="hero-rail page-width swiss-enter">
 				<span>
 					{en
@@ -89,8 +122,8 @@ export default async function Home({
 				<div className="intro-copy swiss-enter">
 					<p className="intro-kicker">
 						{en
-							? "BUT 3 Computer Science · Paris-Saclay"
-							: "BUT 3 Informatique · Paris-Saclay"}
+							? "SOC · Systems · Network Internship · 4 months"
+							: "Stage SOC · Systèmes · Réseaux · 4 mois"}
 					</p>
 					<h1>Ilian El Bouazzaoui Prieur</h1>
 					<p className="intro-lead">
@@ -107,23 +140,18 @@ export default async function Home({
 					</p>
 					<p>
 						{en
-							? "I build and test infrastructure labs, investigate network traffic and develop tools to solve practical problems."
-							: "Je conçois et teste des infrastructures, j’analyse le trafic réseau et je développe des outils pour répondre à des besoins concrets."}
+							? "Third-year Computer Science student (Paris-Saclay) and former infrastructure & security intern at Data-Tricks (fintech). I design segmented networks (VLAN, IPsec), investigate traffic (Wireshark, MITRE ATT&CK, Suricata) and build systems tools in Python and C#."
+							: "Étudiant en BUT 3 Informatique (parcours DACS) et ex-stagiaire infrastructure & sécurité chez Data-Tricks (fintech). Je conçois des réseaux segmentés (VLAN, IPsec), j’analyse le trafic (Wireshark, MITRE ATT&CK, Suricata) et je développe des outils systèmes en Python et C#."}
 					</p>
 					<div className="intro-actions">
 						<Link href="/projets" className="button-primary">
 							{en ? "Explore projects" : "Voir les projets"}
 							<ArrowUpRight size={15} aria-hidden="true" />
 						</Link>
-						<a
-							href={en ? CONTACT.cvUrlEn : CONTACT.cvUrl}
-							className="text-link"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							{en ? "Download résumé (PDF)" : "Consulter mon CV (PDF)"}
+						<Link href="/contact" className="text-link">
+							{en ? "Get in touch" : "Prendre contact"}
 							<ArrowUpRight size={14} aria-hidden="true" />
-						</a>
+						</Link>
 					</div>
 				</div>
 
@@ -154,6 +182,10 @@ export default async function Home({
 							<dt>{en ? "Area" : "Zone"}</dt>
 							<dd>Île-de-France</dd>
 						</div>
+						<div>
+							<dt>{en ? "Languages" : "Langues"}</dt>
+							<dd>{en ? "French · English B2" : "Français · Anglais B2"}</dd>
+						</div>
 					</dl>
 					<div className="briefing-actions">
 						<a
@@ -162,13 +194,33 @@ export default async function Home({
 							rel="noopener noreferrer"
 							className="briefing-link"
 						>
-							{en ? "Résumé (PDF)" : "CV (PDF)"}
+							{en ? (
+								<>
+									Résumé<span className="sr-only"> (PDF)</span>
+								</>
+							) : (
+								"CV (PDF)"
+							)}
 							<ArrowUpRight size={13} aria-hidden="true" />
 						</a>
-						<Link href="/contact" className="briefing-link">
-							Contact
+						<a
+							href={CONTACT.githubUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="briefing-link"
+						>
+							GitHub
 							<ArrowUpRight size={13} aria-hidden="true" />
-						</Link>
+						</a>
+						<a
+							href={CONTACT.linkedinUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="briefing-link"
+						>
+							LinkedIn
+							<ArrowUpRight size={13} aria-hidden="true" />
+						</a>
 					</div>
 				</aside>
 			</section>
@@ -223,7 +275,9 @@ export default async function Home({
 						</p>
 					</div>
 					<Link href="/projets" className="text-link">
-						{en ? "All projects (19)" : "Tous les projets (19)"}
+						{en
+							? `All projects (${PROJECTS.length})`
+							: `Tous les projets (${PROJECTS.length})`}
 						<ArrowUpRight size={14} aria-hidden="true" />
 					</Link>
 				</div>
@@ -233,13 +287,16 @@ export default async function Home({
 						href="/projets/lab-gns3-data-tricks"
 						className="case-image"
 						tabIndex={-1}
-						aria-hidden="true"
 					>
 						<Image
 							src="/project-images/lab-gns3.png"
-							alt=""
-							width={1920}
-							height={1080}
+							alt={
+								en
+									? "GNS3 screenshot of the multi-site network topology connecting France, Tunisia and cloud via Switch-WAN (Data-Tricks internship)"
+									: "Capture GNS3 de la topologie réseau multi-sites reliant la France, la Tunisie et le cloud via Switch-WAN (stage Data-Tricks)"
+							}
+							width={1320}
+							height={700}
 							sizes="(max-width: 768px) 100vw, 55vw"
 							priority
 						/>
@@ -281,10 +338,9 @@ export default async function Home({
 									href={`/projets/${project.slug}`}
 									className="bento-visual"
 									tabIndex={-1}
-									aria-hidden="true"
 								>
 									<ProjectDiagram slug={project.slug} locale={locale} compact />
-									<span className="bento-badge">
+									<span className="bento-badge" aria-hidden="true">
 										{en ? "Diagram" : "Schéma"}
 									</span>
 								</Link>
@@ -327,15 +383,15 @@ export default async function Home({
 					<h2>Data-Tricks</h2>
 					<p className="experience-period">
 						{en
-							? "Infrastructure and security intern · May–July 2026"
-							: "Stagiaire infrastructure et sécurité · Mai–juillet 2026"}
+							? "Infrastructure & security intern · Fintech · La Défense · May–July 2026"
+							: "Stagiaire infrastructure & sécurité · Fintech · La Défense · Mai–juillet 2026"}
 					</p>
 				</div>
 				<div>
 					<p>
 						{en
-							? "A multi-site network lab, segmentation, VPN testing and a GLPI inventory environment. Configurations and procedures documented throughout the internship."
-							: "Un lab réseau multi-sites, de la segmentation, des tests VPN et un environnement d’inventaire GLPI. Les configurations et procédures ont été documentées pendant le stage."}
+							? "Designed a three-site GNS3 lab (France, Tunisia, Cloud), implemented inter-VLAN segmentation with HR/Management isolation (ANSSI practices), validated MikroTik CHR IPsec IKEv2 VPN tunnels (14/14 checks passed) and deployed a Docker GLPI inventory lab. Configs documented in Git, working in English."
+							: "Conception d’un lab GNS3 multi-sites (France, Tunisie, Cloud), segmentation inter-VLAN avec isolation RH/Management (pratiques ANSSI), validation de tunnels VPN IPsec IKEv2 sur MikroTik CHR (14/14 contrôles conformes) et lab d’inventaire GLPI sous Docker. Configurations documentées sous Git et échanges en anglais."}
 					</p>
 					<Link href="/a-propos" className="case-link case-link-light">
 						{en
@@ -353,11 +409,11 @@ export default async function Home({
 						<h2>
 							{en ? (
 								<>
-									What I <em>work on</em>
+									Systems, network &amp; <em>security skills</em>
 								</>
 							) : (
 								<>
-									Ce sur quoi <em>je travaille</em>
+									Compétences <em>systèmes, réseau et sécurité</em>
 								</>
 							)}
 						</h2>
@@ -377,6 +433,16 @@ export default async function Home({
 						<p>
 							Linux, Windows Server, Active Directory, VLAN, VPN IPsec, GNS3.
 						</p>
+						<div className="expertise-links">
+							<Link href="/projets/lab-gns3-data-tricks">
+								{en ? "GNS3 lab" : "Lab GNS3"}
+								<ArrowUpRight size={12} aria-hidden="true" />
+							</Link>
+							<Link href="/projets/lab-active-directory">
+								{en ? "Active Directory lab" : "Lab Active Directory"}
+								<ArrowUpRight size={12} aria-hidden="true" />
+							</Link>
+						</div>
 					</div>
 					<div className="expertise-cell">
 						<span className="expertise-num" aria-hidden="true">
@@ -384,6 +450,16 @@ export default async function Home({
 						</span>
 						<h3>{en ? "Security & monitoring" : "Sécurité et supervision"}</h3>
 						<p>Wireshark, MITRE ATT&amp;CK, Suricata, Prometheus, Grafana.</p>
+						<div className="expertise-links">
+							<Link href="/projets/analyse-attaques-mitre">
+								MITRE &amp; Suricata
+								<ArrowUpRight size={12} aria-hidden="true" />
+							</Link>
+							<Link href="/projets/continuite-supervision">
+								Prometheus &amp; Grafana
+								<ArrowUpRight size={12} aria-hidden="true" />
+							</Link>
+						</div>
 					</div>
 					<div className="expertise-cell">
 						<span className="expertise-num" aria-hidden="true">
@@ -395,6 +471,16 @@ export default async function Home({
 								: "Développement et automatisation"}
 						</h3>
 						<p>Python, C#, Node.js, Git, Docker, Kubernetes.</p>
+						<div className="expertise-links">
+							<Link href="/projets/vaultdesk">
+								VaultDesk
+								<ArrowUpRight size={12} aria-hidden="true" />
+							</Link>
+							<Link href="/projets/lab-kubernetes-minikube">
+								{en ? "Kubernetes lab" : "Lab Kubernetes"}
+								<ArrowUpRight size={12} aria-hidden="true" />
+							</Link>
+						</div>
 					</div>
 				</div>
 			</section>
@@ -409,14 +495,25 @@ export default async function Home({
 					</h2>
 					<p>
 						{en
-							? "Looking for an internship from 18 January to 14 May 2027 (SOC, systems or network)."
-							: "À la recherche d’un stage du 18 janvier au 14 mai 2027 (SOC, systèmes ou réseau)."}
+							? "4-month internship from 18 January to 14 May 2027 (SOC, systems or network) · Paris area · French / English B2."
+							: "Stage de 4 mois du 18 janvier au 14 mai 2027 (SOC, systèmes ou réseau) · Île-de-France · Français / Anglais B2."}
 					</p>
 				</div>
-				<Link href="/contact" className="button-ink">
-					{en ? "Get in touch" : "Prendre contact"}
-					<ArrowUpRight size={15} aria-hidden="true" />
-				</Link>
+				<div className="final-contact-actions">
+					<Link href="/contact" className="button-ink">
+						{en ? "Get in touch" : "Prendre contact"}
+						<ArrowUpRight size={15} aria-hidden="true" />
+					</Link>
+					<div className="final-contact-direct">
+						<a
+							href={`mailto:${CONTACT.email}`}
+							className="final-contact-email"
+						>
+							{CONTACT.email}
+						</a>
+						<CopyEmailButton email={CONTACT.email} locale={locale} />
+					</div>
+				</div>
 			</section>
 		</PageLayout>
 	);

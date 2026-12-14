@@ -118,9 +118,10 @@ export default async function About({
 										? "GNS3 view of the simulated network linking the French, Tunisian and cloud sites."
 										: "Vue GNS3 du réseau simulé reliant les sites France, Tunisie et Cloud."
 								}
-								width={1920}
-								height={1080}
+								width={1320}
+								height={700}
 								sizes="(max-width: 800px) 100vw, 42vw"
+								className="h-auto w-full"
 								priority
 							/>
 						</div>
