@@ -2,6 +2,133 @@ import type { Project } from "./projects";
 
 export const ADDITIONAL_PROJECTS: Project[] = [
 	{
+		slug: "vaultdesk",
+		title: { fr: "VaultDesk", en: "VaultDesk" },
+		description: {
+			fr: "Coffre-fort personnel pour classer ses factures, suivre ses dépenses et ses échéances directement sur son ordinateur, sans service en ligne ni programme permanent en arrière-plan. Les données restent chiffrées sur le disque (AES-256-GCM, Argon2id) et ne sont manipulées qu’en mémoire vive pendant la session.",
+			en: "Personal vault to organize invoices, track budgets and monitor deadlines directly on your computer, with no cloud service or background daemon. Data stays encrypted on disk (AES-256-GCM, Argon2id) and is only decrypted in memory while the session is open.",
+		},
+		techStack: [
+			"Python 3.14+",
+			"AES-256-GCM",
+			"Argon2id",
+			"SQLite FTS5",
+			"Bubblewrap",
+			"Starlette",
+		],
+		highlights: {
+			fr: [
+				"Chiffrement AES-256-GCM, dérivation Argon2id et sous-clés HKDF-SHA256 séparées par domaine (k_db, k_blob, k_id, k_audit).",
+				"Base de recherche SQLite FTS5 maintenue uniquement en mémoire vive (deserialize/serialize) : aucune donnée en clair écrite sur disque.",
+				"Journal d’audit audit.jsonl protégé contre la modification (chaînage HMAC-SHA256) et montants financiers exacts en centimes entiers (Decimal).",
+				"Lecture des fichiers PDF dans un environnement isolé sans accès réseau ni fichiers hôtes (Bubblewrap / bwrap, prlimit, pdftotext).",
+				"Interface locale sur 127.0.0.1 (Starlette) : lien d’ouverture à usage unique, cookies protégés (HttpOnly/SameSite=Strict), jeton CSRF en RAM et CSP stricte.",
+				"Sauvegarde portable chiffrée (.tar.gz) vérifiable en mémoire sans extraction sur disque.",
+			],
+			en: [
+				"AES-256-GCM encryption, Argon2id KDF and HKDF-SHA256 domain-separated subkeys (k_db, k_blob, k_id, k_audit).",
+				"RAM-only SQLite FTS5 search index via deserialize/serialize: no plaintext database pages ever touch disk.",
+				"Tamper-evident audit.jsonl log (HMAC-SHA256 chained) and exact integer Money cents backed by Decimal.",
+				"Untrusted PDF text extraction isolated without network or host filesystem access (Bubblewrap / bwrap, prlimit, pdftotext).",
+				"Hardened local 127.0.0.1 Starlette UI: one-time launch URL, HttpOnly/SameSite=Strict cookies, RAM CSRF token and strict CSP.",
+				"Portable encrypted .tar.gz backup verified in memory without disk extraction.",
+			],
+		},
+		architectureBullets: {
+			fr: [
+				"Aucun programme qui tourne en fond : ouverture à la demande, déchiffrement en RAM, réécriture chiffrée atomique à la fermeture.",
+				"Isolation stricte des sous-clés cryptographiques entre base SQLite, blobs, identifiants et journal d’audit.",
+				"Exécution des parseurs PDF externes dans un espace restreint bwrap + prlimit sans accès réseau ni système de fichiers hôte.",
+			],
+			en: [
+				"No background service: on-demand unlock, in-RAM SQLite session, atomic re-encryption on close.",
+				"Strict cryptographic subkey separation across SQLite database, blobs, identifiers and audit log.",
+				"External PDF parsing isolated inside bwrap + prlimit with no network or host filesystem access.",
+			],
+		},
+		roleBullets: {
+			fr: [
+				"Conception complète du modèle cryptographique, du registre financier et de l’interface web locale.",
+				"Intégration du bac à sable Bubblewrap et des contrôles d’intégrité des sauvegardes en mémoire.",
+			],
+			en: [
+				"End-to-end design of the cryptographic layout, financial ledger and local web interface.",
+				"Integration of Bubblewrap PDF sandboxing and in-memory backup verification.",
+			],
+		},
+		learnedBullets: {
+			fr: [
+				"Séparer les sous-clés HKDF-SHA256 par usage simplifie la rotation et limite la portée d’un jeton ou journal.",
+				"Vérifier une archive chiffrée en mémoire évite de laisser des fichiers temporaires sensibles en cas d’interruption.",
+			],
+			en: [
+				"Separating HKDF-SHA256 subkeys by domain simplifies rotation and limits blast radius across logs and blobs.",
+				"Verifying encrypted backup archives in memory avoids leaving sensitive temporary files behind on failure.",
+			],
+		},
+	},
+	{
+		slug: "snapvault",
+		title: { fr: "SnapVault", en: "SnapVault" },
+		description: {
+			fr: "Outil de sauvegarde local conçu pour conserver l’historique de ses fichiers sans stocker deux fois les mêmes données et vérifier automatiquement qu’aucun fichier ne s’est dégradé avec le temps. Écrit en Python 3.12+ avec la seule bibliothèque standard, sans dépendance externe ni programme en arrière-plan.",
+			en: "Local backup tool built to keep file history without storing duplicate data and automatically detect silent file corruption over time. Written in Python 3.12+ using only the standard library, with zero external dependencies or background daemons.",
+		},
+		techStack: [
+			"Python 3.12+ (stdlib)",
+			"CAS / Gear CDC",
+			"SHA-256",
+			"zlib",
+			"CLI & Web UI",
+		],
+		highlights: {
+			fr: [
+				"Bibliothèque standard Python 3.12+ uniquement : aucune installation tierce requise pour sauvegarder ou restaurer.",
+				"Découpage intelligent par contenu (Gear CDC, 64 à 512 Kio) et compression zlib pour éviter les doublons entre sauvegardes.",
+				"Écritures atomiques résistantes aux coupures de courant (tempfile, fsync, permissions 0600 et os.replace).",
+				"Détection des fichiers corrompus (bitrot) par contrôle SHA-256 (commande verify) et diagnostic complet (doctor).",
+				"Conservation sur plusieurs périodes (rétention GFS), restauration sécurisée, récupération d’un fichier isolé, filtrage .snapvaultignore, CLI et interface web locale.",
+			],
+			en: [
+				"Python 3.12+ standard library only: zero third-party packages required to back up or restore.",
+				"Bounded content-defined chunking (64-bit Gear CDC, 64–512 KiB) with zlib compression to deduplicate across snapshots.",
+				"Atomic crash-safe object writes (tempfile, fsync, 0600 permissions and os.replace).",
+				"Silent corruption (anti-bitrot) verify scrub against SHA-256 manifests plus repository doctor diagnostics.",
+				"Multi-period retention pruning (GFS), safe path-validated restore, single-file recovery, .snapvaultignore filtering, CLI and local Web Dashboard.",
+			],
+		},
+		architectureBullets: {
+			fr: [
+				"Pipeline : parcours filtré (.snapvaultignore) → découpage Gear CDC → hachage SHA-256 + zlib → stockage CAS et manifeste immuable.",
+				"Validation des chemins à la restauration pour bloquer toute sortie hors du répertoire cible.",
+				"Interface de supervision locale (loopback) partagée avec les commandes CLI de vérification et de purge GFS.",
+			],
+			en: [
+				"Pipeline: filtered walk (.snapvaultignore) → Gear CDC chunking → SHA-256 + zlib → CAS store and immutable manifest.",
+				"Path canonicalization during restore to prevent directory traversal outside the target root.",
+				"Loopback Web Dashboard alongside CLI commands for verification scrubs and GFS retention pruning.",
+			],
+		},
+		roleBullets: {
+			fr: [
+				"Conception et implémentation complète du moteur CAS, des écritures atomiques et des outils CLI/web.",
+			],
+			en: [
+				"Complete design and implementation of the CAS engine, atomic storage layer, CLI and web dashboard.",
+			],
+		},
+		learnedBullets: {
+			fr: [
+				"Un moteur de sauvegarde restreint à la bibliothèque standard reste restaurable sur n’importe quelle machine Python 3.12+.",
+				"L’écriture temporaire suivie de fsync et os.replace reste indispensable pour garantir l’absence d’objets tronqués.",
+			],
+			en: [
+				"Keeping a backup engine strictly on the Python stdlib guarantees recovery on any minimal 3.12+ host.",
+				"Temporary files with fsync and os.replace are essential to prevent half-written chunks after a crash.",
+			],
+		},
+	},
+	{
 		slug: "copy-glitch",
 		title: { fr: "COPY GLITCH!", en: "COPY GLITCH!" },
 		status: "in-progress",
@@ -112,6 +239,21 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 				"Behavior depends on GPU, drivers and display mode; no quantified FPS impact is claimed here.",
 			],
 		},
+		media: [
+			{
+				src: "/project-images/karu-app.png",
+				alt: {
+					fr: "Interface Windows de l’application Karu affichant la bibliothèque locale de clips et les contrôles de capture.",
+					en: "Windows interface of the Karu application showing the local clip library and capture controls.",
+				},
+				caption: {
+					fr: "Karu · Interface Windows (.NET) de bibliothèque locale et de capture NVENC.",
+					en: "Karu · Windows (.NET) local clip library and NVENC capture interface.",
+				},
+				width: 1280,
+				height: 780,
+			},
+		],
 	},
 	{
 		slug: "dreamshift-bureau",
@@ -168,229 +310,270 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 				"Versioned code and the native scene require separate checks. The game remains in development.",
 			],
 		},
+		media: [
+			{
+				src: "/project-images/dreamshift-bureau.jpg",
+				alt: {
+					fr: "Postes de travail dans l’environnement de bureaux OrbisCorp de Dreamshift Bureau.",
+					en: "Workstations in the OrbisCorp office environment in Dreamshift Bureau.",
+				},
+				caption: {
+					fr: "Dreamshift Bureau · Environnement de bureaux OrbisCorp sous Roblox Studio (projet en cours).",
+					en: "Dreamshift Bureau · OrbisCorp office environment in Roblox Studio (work in progress).",
+				},
+				width: 1566,
+				height: 609,
+			},
+		],
 	},
 	{
-		slug: "bot-recherche-offres",
+		slug: "career-copilot-fr",
 		title: {
-			fr: "Veille d’offres & suivi de candidatures",
-			en: "Job monitoring & application tracking",
+			fr: "Career Copilot FR",
+			en: "Career Copilot FR",
 		},
 		description: {
-			fr: "Bot Python qui rassemble les offres de France Travail, Adzuna, Jooble et PASS, filtre les annonces et prépare les dossiers. Une file persistante gère les candidatures et relances, avec un mode de simulation.",
-			en: "Python bot aggregating France Travail, Adzuna, Jooble and PASS offers, filtering listings and preparing applications. A persistent queue tracks applications and follow-ups, with a dry-run mode.",
+			fr: "Application ouverte (AGPL-3.0) pour centraliser ses recherches de stage, d’alternance ou de job étudiant directement sur son PC, sans envoyer de données personnelles à un serveur externe. Elle classe les offres selon des critères transparents, génère des dossiers CV/lettre et propose une démo en ligne sans inscription.",
+			en: "Open-source (AGPL-3.0) desktop web app to manage internship, apprenticeship and student job searches locally, without sending personal data to external servers. It ranks offers with transparent criteria, generates CV and cover letter kits and offers a no-signup online demo.",
 		},
-		techStack: ["Python", "API REST", "SQLite", "SMTP", "unittest"],
+		techStack: [
+			"Python 3.12+",
+			"FastAPI",
+			"SQLite WAL / FTS5",
+			"SIRENE",
+			"PDF / DOCX",
+			"AGPL-3.0",
+		],
+		links: {
+			repo: "https://github.com/ilian21012005-bit/career-copilot-fr",
+			demo: "https://ilian21012005-bit.github.io/career-copilot-fr/",
+		},
 		highlights: {
 			fr: [
-				"Sources séparées par connecteur et filtrage selon le profil recherché.",
-				"Génération de documents et suivi des étapes de candidature.",
-				"File d’attente et plafond quotidien pour les envois par mail.",
-				"Les tentatives d’envoi interrompues restent suspendues jusqu’à vérification.",
+				"Fonctionnement 100 % local sur l’ordinateur : aucun pistage ni envoi de données personnelles à des serveurs tiers (AGPL-3.0).",
+				"Filtrage sur deux zones géographiques et score explicable (XAI) détaillant critère par critère pourquoi une offre est prioritaire.",
+				"Recherche rapide dans les offres, notes et candidatures grâce à SQLite WAL + FTS5.",
+				"Génération automatique de dossiers CV et lettres de motivation en PDF/DOCX, et repérage de PME locales via le répertoire SIRENE.",
+				"Interface web locale (FastAPI sur 127.0.0.1:8765) et démonstration en ligne sur GitHub Pages avec profil fictif sans inscription.",
 			],
 			en: [
-				"Separate source connectors and profile-based filtering.",
-				"Document generation and application status tracking.",
-				"Queue and daily cap for email submissions.",
-				"Interrupted send attempts remain suspended pending verification.",
+				"100% local execution with zero telemetry or personal-data (PII) egress, published under AGPL-3.0.",
+				"Dual-zone geographic filtering and explainable (XAI) scoring showing criterion by criterion why an offer ranks high.",
+				"Fast SQLite WAL + FTS5 full-text lookup across offers, notes and applications.",
+				"Automated PDF/DOCX CV and cover-letter kits plus local SME prospecting backed by the French SIRENE registry.",
+				"Local FastAPI UI (127.0.0.1:8765) paired with a static GitHub Pages sandbox (Alex Martin demo profile, zero registration).",
 			],
 		},
 		architectureBullets: {
 			fr: [
-				"Connecteurs d’offres → filtres → dossiers → suivi persistant.",
-				"Séparation de la préparation et de l’envoi ; commandes de résolution pour les états incertains.",
+				"Collecte et normalisation → filtrage bizone + score XAI → SQLite WAL/FTS5 → dossiers PDF/DOCX et prospection SIRENE.",
+				"Séparation nette entre le moteur Python local et la vitrine de démonstration statique sans backend.",
 			],
 			en: [
-				"Source connectors → filters → application files → persistent tracking.",
-				"Preparation and sending are separate, with resolution commands for uncertain states.",
+				"Ingestion & normalization → dual-zone filtering + XAI scoring → SQLite WAL/FTS5 → PDF/DOCX kits and SIRENE prospecting.",
+				"Clean split between the local Python FastAPI engine and the static backend-free sandbox demo.",
 			],
 		},
 		roleBullets: {
 			fr: [
-				"Développement des connecteurs, du filtrage et du cycle de traitement.",
-				"Ajout de tests locaux sur le suivi et la découverte d’offres.",
+				"Fusion et refonte des précédents outils de veille en un projet open source unifié, documenté et testé.",
+				"Développement du score explicable, du module SIRENE, de l’interface FastAPI et de la démo statique.",
 			],
 			en: [
-				"Developed connectors, filtering and the processing cycle.",
-				"Added local tests for tracking and offer discovery.",
+				"Consolidated earlier job-tracking scripts into a single documented open-source application.",
+				"Built the explainable scorer, SIRENE prospecting module, FastAPI UI and static demo.",
 			],
 		},
 		learnedBullets: {
 			fr: [
-				"Un envoi interrompu n’est pas nécessairement un échec : il faut vérifier avant de réessayer.",
-				"Un mode de simulation permet de contrôler les dossiers sans contacter de destinataire.",
+				"Un score explicable permet d’ajuster les critères sans deviner pourquoi une offre remonte en tête.",
+				"Fournir une démo statique à données fictives permet de montrer l’outil sans exposer de profil réel.",
 			],
 			en: [
-				"An interrupted send is not necessarily a failure: verify before retrying.",
-				"Dry-run mode allows checking files without contacting recipients.",
+				"Explainable scoring makes tuning weights transparent instead of guessing why a listing ranked high.",
+				"Shipping a static sandbox with synthetic data demonstrates the workflow without exposing real user data.",
 			],
 		},
-	},
-	{
-		slug: "copilote-hellowork",
-		title: {
-			fr: "Copilote de candidatures HelloWork",
-			en: "HelloWork application assistant",
-		},
-		description: {
-			fr: "Outil Python qui exploite les alertes mail et les liens d’offres pour classer les stages, préparer CV et lettres, et suivre les candidatures dans SQLite. Les formulaires directs compatibles sont gérés via Playwright.",
-			en: "Python tool using email alerts and offer links to rank internships, prepare résumés and cover letters, and track applications in SQLite. Compatible direct application forms are handled with Playwright.",
-		},
-		techStack: ["Python", "SQLite", "Playwright", "lxml", "IMAP"],
-		highlights: {
-			fr: [
-				"Score explicable selon le contrat, les compétences, le niveau, la date et la localisation.",
-				"Géocodage et filtrage de distance Haversine, avec cache.",
-				"File quotidienne cumulative : relancer ne crée pas une nouvelle candidature.",
-				"Statuts distincts pour un envoi confirmé, en attente ou incertain.",
-				"Tests sur un simulateur local de formulaire.",
-			],
-			en: [
-				"Explainable ranking by contract, skills, level, freshness and location.",
-				"Geocoding and cached Haversine distance filtering.",
-				"Cumulative daily queue: rerunning does not create another application.",
-				"Separate states for confirmed, pending and uncertain submissions.",
-				"Tests using a local form simulator.",
-			],
-		},
-		architectureBullets: {
-			fr: [
-				"Alertes IMAP / liens → lecture de fiche → score → préparation → suivi SQLite.",
-				"Session navigateur dédiée ; arrêt face aux CAPTCHA, aux refus et aux ATS externes.",
-				"La confirmation visible détermine le statut d’envoi, pas le seul clic.",
-			],
-			en: [
-				"IMAP alerts / links → offer parsing → ranking → preparation → SQLite tracking.",
-				"Dedicated browser session; stops at CAPTCHAs, refusals and external ATS redirects.",
-				"Submission status depends on visible confirmation, not just a click.",
-			],
-		},
-		roleBullets: {
-			fr: [
-				"Conception du cycle quotidien et de son stockage.",
-				"Développement du classement, des rapports HTML et des tests de formulaires.",
-			],
-			en: [
-				"Designed the daily cycle and persistence.",
-				"Developed ranking, HTML reports and form tests.",
-			],
-		},
-		learnedBullets: {
-			fr: [
-				"Les états intermédiaires évitent les doubles candidatures après une interruption.",
-				"Une localisation ambiguë doit être signalée, pas transformée en distance supposée.",
-			],
-			en: [
-				"Intermediate states prevent duplicate applications after an interruption.",
-				"An ambiguous location should be flagged, not converted to a guessed distance.",
-			],
-		},
+		media: [
+			{
+				src: "/project-images/career-copilot-dashboard.png",
+				alt: {
+					fr: "Tableau de bord Career Copilot FR affichant les offres classées et le suivi des candidatures.",
+					en: "Career Copilot FR dashboard showing ranked offers and application tracking.",
+				},
+				caption: {
+					fr: "Career Copilot FR · Tableau de bord FastAPI (vue locale 127.0.0.1:8765).",
+					en: "Career Copilot FR · FastAPI loopback dashboard (127.0.0.1:8765).",
+				},
+				width: 1280,
+				height: 800,
+			},
+			{
+				src: "/project-images/career-copilot-offers.png",
+				alt: {
+					fr: "Vue détail d’une offre avec score XAI et génération de lettre de motivation dans Career Copilot FR.",
+					en: "Offer detail view with XAI score breakdown and cover letter generation in Career Copilot FR.",
+				},
+				caption: {
+					fr: "Career Copilot FR · Détail d’offre, score explicable et préparation de dossier.",
+					en: "Career Copilot FR · Offer view, explainable score and kit generation.",
+				},
+				width: 1280,
+				height: 800,
+			},
+			{
+				src: "/project-images/career-copilot-pme.png",
+				alt: {
+					fr: "Module de prospection PME SIRENE dans Career Copilot FR.",
+					en: "SIRENE SME prospecting module in Career Copilot FR.",
+				},
+				caption: {
+					fr: "Career Copilot FR · Prospection PME via SIRENE.",
+					en: "Career Copilot FR · SIRENE SME prospecting.",
+				},
+				width: 1280,
+				height: 800,
+			},
+		],
 	},
 	{
 		slug: "sites-commerces",
 		title: {
-			fr: "I&K — prospection de commerces",
-			en: "I&K — local business prospecting",
+			fr: "I&K — prospection & vitrine de modèles locaux",
+			en: "I&K — local prospecting & template showcase",
 		},
 		description: {
-			fr: "Outil Python de qualification de commerces locaux pour une offre de sites vitrine. Il rassemble des pistes issues d’annuaires et d’OpenStreetMap, conserve leur source et suit les contacts, réponses et relances.",
-			en: "Python tool qualifying local businesses for a showcase website service. It gathers leads from directories and OpenStreetMap, records their sources and tracks contacts, replies and follow-ups.",
+			fr: "Projet combinant un outil local de suivi pour démarcher des commerces sans site web et une galerie publique de 8 exemples de sites vitrines rapides et accessibles (artisans, restaurants, boutiques), hébergée sur Cloudflare Pages.",
+			en: "Project combining a local tracking tool to reach out to local shops without a website and a public gallery of 8 fast, accessible sample websites (trades, restaurants, local stores), hosted on Cloudflare Pages.",
 		},
-		techStack: ["Python", "OpenStreetMap", "JSON", "SMTP", "HTML"],
+		techStack: [
+			"Python",
+			"SQLite WAL",
+			"Astro 7",
+			"Tailwind CSS",
+			"Cloudflare Pages",
+		],
+		links: {
+			demo: "https://ik-demos.pages.dev/",
+		},
 		highlights: {
 			fr: [
-				"Recherche locale et conservation de la provenance de chaque piste.",
-				"Carnet de contacts persistant : statuts, envois et demandes d’arrêt.",
-				"Préparation des files, qualification des pistes et rapports.",
-				"Cadence d’envoi limitée et relances espacées, avec mode de simulation.",
+				"Pipeline local Python + SQLite WAL conservant la source de chaque piste, le statut de contact et les demandes d’arrêt.",
+				"Vitrine statique Astro 7 + Tailwind CSS hébergée sur Cloudflare Pages (ik-demos.pages.dev).",
+				"8 modèles en marque blanche conformes WCAG 2.2 AA pour commerces et services locaux.",
+				"Cadence d’envoi limitée, mode de simulation et séparation entre prospection locale et démo publique.",
 			],
 			en: [
-				"Local search and recorded provenance for every lead.",
-				"Persistent contact book tracking statuses, sends and opt-outs.",
-				"Queue preparation, lead qualification and reports.",
-				"Limited sending cadence and spaced follow-ups, with dry-run mode.",
+				"Local Python + SQLite WAL pipeline tracking lead provenance, contact state and opt-out requests.",
+				"Static Astro 7 + Tailwind CSS showcase deployed on Cloudflare Pages (ik-demos.pages.dev).",
+				"8 WCAG 2.2 AA accessible white-label templates tailored to local businesses and trades.",
+				"Rate-limited outreach, dry-run mode and strict separation between local prospecting and the public showcase.",
 			],
 		},
 		architectureBullets: {
 			fr: [
-				"Recherche → qualification → carnet JSON → préparation → suivi des réponses.",
-				"Modules distincts pour la politique de contact, les offres, les métriques et les rapports.",
+				"Pipeline local : collecte → qualification → SQLite WAL → préparation des relances et rapports.",
+				"Vitrine publique : génération statique Astro 7 sans base distante ni suivi intrusif sur Cloudflare Pages.",
 			],
 			en: [
-				"Discovery → qualification → JSON contact book → preparation → reply tracking.",
-				"Separate modules for contact policy, offers, metrics and reporting.",
+				"Local pipeline: discovery → qualification → SQLite WAL → outreach queue and reporting.",
+				"Public showcase: static Astro 7 build on Cloudflare Pages with zero remote database.",
 			],
 		},
 		roleBullets: {
 			fr: [
-				"Développement du cycle de prospection et des modules de qualification.",
-				"Gestion de l’état persistant et de la reprise des traitements.",
+				"Développement du pipeline SQLite WAL, des contrôles de cadence et de la vitrine Astro 7 de 8 modèles.",
 			],
 			en: [
-				"Developed the prospecting cycle and qualification modules.",
-				"Managed persistent state and processing recovery.",
+				"Built the SQLite WAL prospecting pipeline, cadence controls and 8-template Astro 7 showcase.",
 			],
 		},
 		learnedBullets: {
 			fr: [
-				"Conserver une source fiable permet de personnaliser un message sans inventer de contexte.",
-				"La qualité du carnet et la gestion des arrêts comptent autant que la découverte de nouvelles pistes.",
+				"Présenter 8 maquettes accessibles et rapides en ligne facilite les échanges concrets avec un commerce local.",
+				"Passer du carnet JSON à SQLite WAL sécurise les mises à jour concurrentes entre scripts locaux et rapports.",
 			],
 			en: [
-				"Keeping reliable sources allows personalizing messages without inventing context.",
-				"Contact data quality and opt-out handling matter as much as finding new leads.",
+				"Showing 8 fast, accessible live templates makes concrete discussions with local shop owners much easier.",
+				"Moving from JSON files to SQLite WAL keeps concurrent local updates and reporting consistent.",
 			],
 		},
+		media: [
+			{
+				src: "/project-images/demo-ik.png",
+				alt: {
+					fr: "Vitrine statique I&K (ik-demos.pages.dev) présentant les modèles de sites pour commerces locaux.",
+					en: "I&K static showcase (ik-demos.pages.dev) presenting website templates for local businesses.",
+				},
+				caption: {
+					fr: "I&K · Vitrine publique Astro 7 de 8 modèles locaux (ik-demos.pages.dev).",
+					en: "I&K · Public Astro 7 showcase of 8 local business templates (ik-demos.pages.dev).",
+				},
+				width: 1440,
+				height: 900,
+			},
+		],
 	},
 	{
 		slug: "serveur-bots-fedora",
-		title: { fr: "Serveur de bots Fedora", en: "Fedora bot server" },
-		description: {
-			fr: "Environnement Linux pour héberger les automatisations et basculer entre un usage serveur et un usage quotidien. Une interface en ligne de commande s’appuie sur systemd utilisateur pour gérer les processus.",
-			en: "Linux environment hosting automations and switching between server and everyday use. A command-line interface uses user-level systemd to manage processes.",
+		title: {
+			fr: "Serveur de bots Fedora (v2)",
+			en: "Fedora bot server (v2)",
 		},
-		techStack: ["Fedora", "Bash", "systemd", "SSH", "Docker"],
+		description: {
+			fr: "Mini-serveur Linux sous Fedora qui exécute, planifie et surveille mes scripts automatisés au quotidien. Il inclut un tableau de bord local (:8766), un accès distant chiffré sans ouvrir de port sur Internet (Tailscale Serve), des sauvegardes chiffrées (GPG) et des notifications Telegram.",
+			en: "Fedora Linux server environment that runs, schedules and monitors my daily automation scripts. It includes a local control panel (:8766), private remote access without opening public ports (Tailscale Serve), encrypted backups (GPG) and Telegram notifications.",
+		},
+		techStack: [
+			"Fedora",
+			"systemd",
+			"Tailscale",
+			"GPG",
+			"SQLite WAL",
+			"Python",
+		],
 		highlights: {
 			fr: [
-				"Commandes bot-ctl pour ajouter, démarrer, arrêter et consulter les journaux.",
-				"Services systemd utilisateur et redémarrage après incident.",
-				"Bascule serveur / école pour lancer ou arrêter les bots.",
-				"Gabarits pour bots Python, Node.js et Docker.",
+				"Cockpit d’exploitation local (:8766) centralisant l’état des services, des timers et des journaux.",
+				"Services et timers systemd --user pour orchestrer l’exécution, les redémarrages et les tâches planifiées.",
+				"Exposition distante privée via Tailscale Serve sans ouvrir de ports publics sur le pare-feu.",
+				"Sauvegardes chiffrées par GPG et assistant opérationnel Telegram HTTP-first.",
+				"Architecture multi-dépôts découplée : l’infrastructure d’exploitation reste indépendante du code des outils hébergés.",
 			],
 			en: [
-				"bot-ctl commands to add, start, stop and inspect logs.",
-				"User-level systemd services and restart on failure.",
-				"Server / school switch to start or stop bots.",
-				"Templates for Python, Node.js and Docker bots.",
+				"Local Fedora ops cockpit (:8766) surfacing service health, timer status and recent logs.",
+				"systemd --user services and timers managing process lifecycle, restarts and scheduled jobs.",
+				"Private remote access over Tailscale Serve without exposing public firewall ports.",
+				"GPG-encrypted backups paired with an HTTP-first Telegram operations assistant.",
+				"Decoupled multi-repo architecture separating host operations from hosted automation repositories.",
 			],
 		},
 		architectureBullets: {
 			fr: [
-				"Une commande de contrôle génère et pilote des unités systemd utilisateur.",
-				"Accès d’administration par SSH ; séparation du cycle de vie et du code des bots.",
+				"Unités et timers systemd --user pilotés par un cockpit Python/SQLite WAL sur :8766.",
+				"Tunnel Tailscale Serve pour l’accès distant et sauvegardes automatisées chiffrées via GPG.",
 			],
 			en: [
-				"A control command generates and manages user-level systemd units.",
-				"SSH administration; process lifecycle is separated from bot code.",
+				"systemd --user units and timers orchestrated by a Python/SQLite WAL ops cockpit on :8766.",
+				"Tailscale Serve private ingress alongside automated GPG-encrypted backup archives.",
 			],
 		},
 		roleBullets: {
 			fr: [
-				"Configuration de l’environnement Fedora et des commandes d’exploitation.",
-				"Organisation des services et de leurs gabarits.",
+				"Configuration de l’hôte Fedora, du cockpit :8766, des timers systemd, de Tailscale Serve et des sauvegardes GPG.",
 			],
 			en: [
-				"Configured the Fedora environment and operations commands.",
-				"Organized services and templates.",
+				"Configured the Fedora host, :8766 ops cockpit, systemd timers, Tailscale Serve and GPG backup pipeline.",
 			],
 		},
 		learnedBullets: {
 			fr: [
-				"Un bot doit pouvoir redémarrer, être observé et être arrêté proprement.",
-				"La gestion des processus appartient au système de services plutôt qu’à une boucle artisanale.",
+				"Découpler les dépôts applicatifs de l’orchestration systemd évite qu’une mise à jour d’outil casse l’exploitation.",
+				"Associer Tailscale Serve et GPG sécurise l’administration distante et les archives sans service tiers exposé.",
 			],
 			en: [
-				"A bot needs to restart, be observable and stop cleanly.",
-				"Process management belongs in a service manager rather than a custom loop.",
+				"Decoupling application repos from systemd orchestration prevents tool updates from breaking host operations.",
+				"Pairing Tailscale Serve with GPG secures remote ops and backups without exposing public endpoints.",
 			],
 		},
 	},

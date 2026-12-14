@@ -122,9 +122,46 @@ describe("portfolio finite-domain invariants and regression suite", () => {
 			redirects.some(
 				(r) =>
 					r.source === "/:locale/projets/clip-buffer" &&
-					r.destination === "/:locale/projets/karu",
+					r.destination === "/:locale/projets/karu" &&
+					r.permanent === true,
 			),
 		);
+		for (const legacySlug of ["bot-recherche-offres", "copilote-hellowork"]) {
+			assert.ok(
+				redirects.some(
+					(r) =>
+						r.source === `/:locale/projets/${legacySlug}` &&
+						r.destination === "/:locale/projets/career-copilot-fr" &&
+						r.permanent === true,
+				),
+				`Missing 308 redirect for ${legacySlug} -> career-copilot-fr`,
+			);
+		}
+	});
+
+	it("every project.media item exists in public/ with positive dimensions and bilingual alt/caption", () => {
+		for (const project of PROJECTS) {
+			if (!project.media) continue;
+			for (const item of project.media) {
+				const assetPath = path.join(ROOT, "public", item.src.replace(/^\//, ""));
+				assert.ok(
+					fs.existsSync(assetPath),
+					`Missing media asset for ${project.slug}: ${item.src}`,
+				);
+				assert.ok(
+					item.width > 0 && item.height > 0,
+					`Invalid dimensions for ${project.slug} (${item.src}): ${item.width}x${item.height}`,
+				);
+				assert.ok(
+					item.alt.fr.trim().length > 0 && item.alt.en.trim().length > 0,
+					`Empty alt text for ${project.slug} (${item.src})`,
+				);
+				assert.ok(
+					item.caption.fr.trim().length > 0 && item.caption.en.trim().length > 0,
+					`Empty caption text for ${project.slug} (${item.src})`,
+				);
+			}
+		}
 	});
 
 	it("CV PDFs and static images referenced in app/ exist under public/ (085ef51 regression)", () => {

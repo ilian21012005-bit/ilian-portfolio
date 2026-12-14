@@ -54,6 +54,15 @@ for (const locale of ["fr", "en"]) {
   const response = await get(`/${locale}/projets/clip-buffer`);
   assert.equal(response.status, 308);
   assert(response.headers.get("location").endsWith(`/${locale}/projets/karu`));
+  for (const legacySlug of ["bot-recherche-offres", "copilote-hellowork"]) {
+    const legacyResp = await get(`/${locale}/projets/${legacySlug}`);
+    assert.equal(legacyResp.status, 308, `/${locale}/projets/${legacySlug}`);
+    assert(
+      legacyResp.headers
+        .get("location")
+        .endsWith(`/${locale}/projets/career-copilot-fr`),
+    );
+  }
 }
 for (const path of ["/fr/projets/inexistant", "/fr/inexistant", "/de"]) {
   assert.equal((await get(path)).status, 404, path);
@@ -64,6 +73,11 @@ for (const path of [
   "/opengraph-image",
   "/twitter-image",
   "/project-images/dreamshift-bureau.jpg",
+  "/project-images/lab-gns3.png",
+  "/project-images/karu-app.png",
+  "/project-images/taskbar-clear.png",
+  "/project-images/career-copilot-dashboard.png",
+  "/project-images/soulclimb-hell.webp",
 ]) {
   assert.equal((await get(path)).status, 200, path);
 }

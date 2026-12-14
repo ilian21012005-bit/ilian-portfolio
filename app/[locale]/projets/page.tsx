@@ -21,10 +21,10 @@ import { PROJECTS, loc, resolveProject } from "@/lib/projects";
 import { pageMetadata } from "@/lib/site";
 
 const SHOWCASE_SLUGS = [
-	"lab-gns3-data-tricks",
-	"analyse-attaques-mitre",
-	"continuite-supervision",
+	"vaultdesk",
+	"snapvault",
 	"karu",
+	"career-copilot-fr",
 ];
 
 export async function generateMetadata({
@@ -54,9 +54,14 @@ export default async function ProjetsPage({
 	const en = locale === "en";
 	const priority = [
 		"lab-gns3-data-tricks",
+		"vaultdesk",
+		"snapvault",
 		"analyse-attaques-mitre",
 		"continuite-supervision",
 		"lab-active-directory",
+		"serveur-bots-fedora",
+		"career-copilot-fr",
+		"karu",
 	];
 	const ordered = [...PROJECTS].sort((a, b) => {
 		const rank = (slug: string) => {
@@ -66,8 +71,14 @@ export default async function ProjetsPage({
 		return rank(a.slug) - rank(b.slug);
 	});
 
-	const archiveProjects: ArchiveProject[] = ordered.map((project) => {
-		const resolved = resolveProject(project, locale);
+	const resolvedOrdered = ordered.map((project) =>
+		resolveProject(project, locale),
+	);
+	const mediaBySlug = new Map(
+		resolvedOrdered.map((resolved) => [resolved.slug, resolved.media]),
+	);
+
+	const archiveProjects: ArchiveProject[] = resolvedOrdered.map((resolved) => {
 		const info = presentationFor(resolved.slug);
 		return {
 			slug: resolved.slug,
@@ -110,24 +121,24 @@ export default async function ProjetsPage({
 				<div className="bento-work-grid">
 					{showcaseProjects.map((project, index) => {
 						const info = presentationFor(project.slug);
-						const isGns3 = project.slug === "lab-gns3-data-tricks";
+						const media = mediaBySlug.get(project.slug)?.[0];
 						const isDiagram = hasProjectDiagram(project.slug);
 						return (
 							<article key={project.slug} className="bento-card">
-								{(isGns3 || isDiagram) && (
+								{(media || isDiagram) && (
 									<Link
 										href={`/projets/${project.slug}`}
 										className="bento-visual"
 										tabIndex={-1}
 										aria-hidden="true"
 									>
-										{isGns3 ? (
+										{media ? (
 											<>
 												<Image
-													src="/project-images/lab-gns3.png"
+													src={media.src}
 													alt=""
-													width={1920}
-													height={1080}
+													width={media.width}
+													height={media.height}
 													sizes="(max-width: 768px) 100vw, 45vw"
 												/>
 												<span className="bento-badge">

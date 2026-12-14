@@ -68,12 +68,14 @@ export function ProjectArchive({
 			{showShowcase && showcase}
 
 			<div className="project-toolbar">
-				<label className="search-wrap">
+				<label htmlFor="project-archive-search" className="search-wrap">
 					<span className="sr-only">
 						{en ? "Search projects" : "Rechercher un projet"}
 					</span>
 					<Search size={15} className="search-icon" aria-hidden="true" />
 					<input
+						id="project-archive-search"
+						name="q"
 						ref={searchRef}
 						type="text"
 						inputMode="search"

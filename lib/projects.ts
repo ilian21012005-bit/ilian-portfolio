@@ -11,6 +11,22 @@ export function loc<T>(value: Localized<T>, locale: string): T {
 	return locale.startsWith("en") ? value.en : value.fr;
 }
 
+export type ProjectMedia = {
+	src: string;
+	alt: Localized;
+	caption: Localized;
+	width: number;
+	height: number;
+};
+
+export type ResolvedProjectMedia = {
+	src: string;
+	alt: string;
+	caption: string;
+	width: number;
+	height: number;
+};
+
 export type Project = {
 	slug: string;
 	title: Localized;
@@ -22,6 +38,7 @@ export type Project = {
 	architectureBullets?: Localized<string[]>;
 	roleBullets?: Localized<string[]>;
 	learnedBullets?: Localized<string[]>;
+	media?: ProjectMedia[];
 };
 
 export type ResolvedProject = {
@@ -35,6 +52,7 @@ export type ResolvedProject = {
 	architectureBullets?: string[];
 	roleBullets?: string[];
 	learnedBullets?: string[];
+	media?: ResolvedProjectMedia[];
 };
 
 export function resolveProject(
@@ -60,6 +78,13 @@ export function resolveProject(
 		learnedBullets: project.learnedBullets
 			? loc(project.learnedBullets, locale)
 			: undefined,
+		media: project.media?.map((item) => ({
+			src: item.src,
+			alt: loc(item.alt, locale),
+			caption: loc(item.caption, locale),
+			width: item.width,
+			height: item.height,
+		})),
 	};
 }
 
@@ -72,8 +97,8 @@ export const PROJECTS: Project[] = [
 			en: "Multi-site GNS3 lab (Data-Tricks)",
 		},
 		description: {
-			fr: "Stage infrastructure & sécurité en fintech : laboratoire GNS3 multi-sites (France, Tunisie, Cloud). Segmentation inter-VLAN, filtrage par moindre privilège, VPN IPsec IKEv2 sur MikroTik CHR, inventaire GLPI.",
-			en: "Infrastructure & security internship in fintech: multi-site GNS3 lab (France, Tunisia, Cloud). Inter-VLAN segmentation, least-privilege firewall rules, IPsec IKEv2 VPN on MikroTik CHR, GLPI inventory.",
+			fr: "Stage infrastructure et sécurité en entreprise (fintech) : simulation d’un réseau reliant deux bureaux (France, Tunisie) et un serveur cloud. L’objectif était d’autoriser uniquement les échanges nécessaires, d’isoler les services sensibles (RH, administration) via des réseaux séparés (VLAN) et des tunnels chiffrés (VPN IPsec), puis de préparer l’inventaire matériel avec GLPI.",
+			en: "Fintech infrastructure and security internship: simulation of a network connecting two offices (France, Tunisia) and a cloud server. The goal was to allow only necessary traffic, isolate sensitive departments (HR, admin) with separate networks (VLANs) and encrypted tunnels (IPsec VPN), and set up hardware inventory tracking with GLPI.",
 		},
 		techStack: [
 			"GNS3",
@@ -131,6 +156,21 @@ export const PROJECTS: Project[] = [
 				"HR / management isolation is decided in the addressing plan, not afterwards.",
 			],
 		},
+		media: [
+			{
+				src: "/project-images/lab-gns3.png",
+				alt: {
+					fr: "Capture GNS3 de la topologie réseau simulée reliant la France, la Tunisie et le cloud via Switch-WAN.",
+					en: "GNS3 screenshot showing the simulated France, Tunisia and cloud network topology via Switch-WAN.",
+				},
+				caption: {
+					fr: "Topologie multi-sites sous GNS3 (France, Tunisie, Cloud) · Juin 2026.",
+					en: "Multi-site GNS3 topology (France, Tunisia, Cloud) · June 2026.",
+				},
+				width: 1320,
+				height: 700,
+			},
+		],
 	},
 	{
 		slug: "analyse-attaques-mitre",
@@ -139,8 +179,8 @@ export const PROJECTS: Project[] = [
 			en: "Attack analysis — MITRE, Wireshark, Suricata",
 		},
 		description: {
-			fr: "UE R5B09 (BUT 3) : cartographie ATT&CK, analyse de captures réseau (scans, force brute, C2, exfiltration) et écriture de règles Suricata. Observation du trafic, formulation d’hypothèses et recommandations de durcissement.",
-			en: "R5B09 course (BUT 3): ATT&CK mapping, network capture analysis (scans, brute force, C2, exfiltration) and Suricata rules. Traffic observation, hypothesis testing and hardening recommendations.",
+			fr: "Travaux pratiques de cybersécurité (BUT 3) : analyser des captures d’échanges réseau pour repérer des comportements suspects (scans, tentatives de mot de passe, prise de contrôle), classer chaque attaque selon le référentiel MITRE ATT&CK et rédiger des règles de détection Suricata ainsi que des mesures de protection.",
+			en: "Cybersecurity coursework (Year 3): inspect captured network traffic to spot suspicious activity (scans, password brute force, remote control), classify each technique with MITRE ATT&CK, and write Suricata detection rules alongside hardening recommendations.",
 		},
 		techStack: ["Wireshark", "MITRE ATT&CK", "Suricata", "CTI", "pcap"],
 		highlights: {
@@ -198,8 +238,8 @@ export const PROJECTS: Project[] = [
 		},
 		status: "in-progress",
 		description: {
-			fr: "UE R5B06 Services complexes : mini-infrastructure Windows Server 2022 (AD DS / LDAP) et poste Windows 11. Jointure au domaine, OU, groupes, GPO ; suite TP2 notions avancées. WLAN / VPN au programme du cours.",
-			en: "R5B06 Complex services: Windows Server 2022 mini-infra (AD DS / LDAP) and Windows 11 client. Domain join, OUs, groups, GPOs; lab 2 advanced topics. WLAN / VPN covered in the course.",
+			fr: "Lab d’administration système (BUT 3) : mise en place d’un annuaire centralisé Windows Server 2022 (Active Directory / LDAP) pour gérer les comptes utilisateurs, intégrer un poste Windows 11 au domaine et appliquer automatiquement des règles de sécurité (GPO). Suites prévues sur les accès avancés, Wi-Fi et VPN.",
+			en: "System administration lab (Year 3): set up a centralized Windows Server 2022 directory (Active Directory / LDAP) to manage user accounts, join a Windows 11 workstation to the domain and enforce security policies (GPOs), with advanced access, Wi-Fi and VPN topics underway.",
 		},
 		techStack: [
 			"Windows Server 2022",
@@ -265,8 +305,8 @@ export const PROJECTS: Project[] = [
 			en: "Business continuity & monitoring",
 		},
 		description: {
-			fr: "UE R5B08 : analyse de risques (RTO/RPO) puis stack de supervision Prometheus, Grafana, node_exporter et Nagios — alertes CPU et débit pour détecter une exfiltration avant chiffrement.",
-			en: "R5B08: risk analysis (RTO/RPO) then Prometheus, Grafana, node_exporter and Nagios monitoring — CPU and bandwidth alerts to catch exfiltration before encryption.",
+			fr: "Projet d’analyse de risques et de supervision (BUT 3) : définir combien de temps et de données une entreprise peut se permettre de perdre en cas d’incident (RTO/RPO), puis déployer des sondes et tableaux de bord (Prometheus, Grafana, Nagios) capables de repérer une sortie massive de données avant un chiffrement malveillant.",
+			en: "Risk analysis and monitoring coursework (Year 3): define recovery time and data-loss targets (RTO/RPO) for an organization, then build a monitoring stack (Prometheus, Grafana, Nagios) with CPU and outbound traffic alerts able to detect data theft before ransomware encryption.",
 		},
 		techStack: ["Prometheus", "Grafana", "Nagios", "node_exporter", "PromQL"],
 		highlights: {
@@ -323,8 +363,8 @@ export const PROJECTS: Project[] = [
 			en: "Kubernetes lab (Minikube)",
 		},
 		description: {
-			fr: "UE R5A09 Virtualisation avancée : déploiement nginx sous Minikube, Service NodePort, scale de pods, notions Deployment / ReplicaSet.",
-			en: "R5A09 Advanced virtualization: nginx on Minikube, NodePort Service, pod scaling, Deployment / ReplicaSet basics.",
+			fr: "Travaux pratiques de conteneurisation (BUT 3) : déployer un serveur web nginx dans un cluster Kubernetes local (Minikube), l’exposer sur le réseau et augmenter ou réduire le nombre de copies actives (pods) selon le besoin.",
+			en: "Container orchestration lab (Year 3): deploy an nginx web server on a local Kubernetes cluster (Minikube), expose it via NodePort and scale the number of running copies (pods).",
 		},
 		techStack: ["Kubernetes", "Minikube", "Docker", "kubectl", "nginx"],
 		highlights: {
@@ -359,42 +399,111 @@ export const PROJECTS: Project[] = [
 	{
 		slug: "enfer-au-paradis-sae-s5",
 		title: {
-			fr: "De l’Enfer au Paradis (SAE S5)",
-			en: "From Hell to Paradise (SAE S5)",
+			fr: "SoulClimb — De l’Enfer au Paradis (SAE S5)",
+			en: "SoulClimb — From Hell to Paradise (SAE S5)",
 		},
-		status: "in-progress",
+		status: "done",
 		description: {
-			fr: "Projet d’équipe Unity 6 : aventure coopérative 2 joueurs (Enfer → Purgatoire → Paradis), multijoueur Unity Relay, énigmes synchronisées. Option B — jeu multijoueur.",
-			en: "Team Unity 6 project: 2-player co-op adventure (Hell → Purgatory → Paradise), Unity Relay multiplayer, synced puzzles. Option B — multiplayer game.",
+			fr: "Jeu d’aventure et d’énigmes coopératif à 2 joueurs (également jouable en solo hors ligne) développé en équipe sous Unity 6 : les joueurs traversent quatre royaumes (Enfer, Puits des Chaînes, Purgatoire, Paradis) en résolvant des épreuves synchronisées via Netcode et Unity Relay.",
+			en: "Team-built 2-player co-op puzzle adventure (also playable offline solo) built with Unity 6: players progress across four realms (Hell, Chain Pit, Purgatory, Paradise) solving synchronized challenges over Netcode and Unity Relay.",
 		},
-		techStack: ["Unity 6", "C#", "Netcode", "Unity Relay", "URP"],
+		techStack: [
+			"Unity 6000.5",
+			"URP 17.6 Forward+",
+			"C#",
+			"Netcode for GameObjects",
+			"Unity Relay",
+		],
 		links: {
 			repo: "https://git.iut-orsay.fr/ametin/projet-unity-s5",
 		},
 		highlights: {
 			fr: [
-				"Trois mondes + dimension « Chaîne », portails et progression par énigmes coop.",
-				"Multijoueur sans ouverture de port : Relay, code salon, sync joueurs / puzzles.",
-				"Salles d’énigmes modulaires (labyrinthe, fluide, objets cachés, etc.).",
-				"Équipe ~10, GitLab IUT, build Windows pour démo en salle.",
+				"Quatre royaumes enchaînés par portails et énigmes : Enfer, Puits des Chaînes, Purgatoire et Paradis.",
+				"Multijoueur coopératif à 2 joueurs via Netcode for GameObjects et Unity Relay sans ouverture de port.",
+				"Mode Solo hors ligne disponible pour jouer et tester les salles d’énigmes sans connexion.",
+				"Rendu URP 17.6 Forward+ et build Windows autonome distribué avec somme de contrôle SHA-256.",
 			],
 			en: [
-				"Three worlds + “Chain” dimension, portals and co-op puzzle progression.",
-				"Multiplayer without port forwarding: Relay, lobby code, player / puzzle sync.",
-				"Modular puzzle rooms (maze, fluid network, hidden objects, etc.).",
-				"Team of ~10, IUT GitLab, Windows build for classroom demos.",
+				"Four realms linked by portals and puzzles: Hell, Chain Pit, Purgatory and Paradise.",
+				"2-player co-op multiplayer over Netcode for GameObjects and Unity Relay with no port forwarding.",
+				"Offline Solo mode available to play and test puzzle rooms without a network connection.",
+				"URP 17.6 Forward+ rendering and standalone Windows build shipped with a SHA-256 checksum.",
+			],
+		},
+		architectureBullets: {
+			fr: [
+				"Transport réseau abstrait entre session Netcode + Unity Relay (2 joueurs) et boucle locale Solo hors ligne.",
+				"Scènes et salles d’énigmes modulaires synchronisant joueurs, mécanismes coopératifs et transitions de royaume.",
+				"Chaîne de livraison Windows autonome vérifiable par empreinte SHA-256 et dépôt GitLab IUT avec Git LFS.",
+			],
+			en: [
+				"Network layer abstracted between a Netcode + Unity Relay session (2 players) and an offline Solo loop.",
+				"Modular scenes and puzzle rooms synchronizing players, co-op mechanics and realm transitions.",
+				"Standalone Windows release pipeline verifiable by SHA-256 checksum and IUT GitLab repository with Git LFS.",
 			],
 		},
 		roleBullets: {
 			fr: [
-				"Contributions gameplay / réseau / outils Editor selon branches d’équipe.",
-				"Travail collaboratif versionné (Git LFS, vérifications avant push).",
+				"Contributions gameplay, réseau et outillage Editor selon les branches de l’équipe.",
+				"Travail collaboratif versionné sous GitLab IUT (Git LFS, vérifications avant push).",
 			],
 			en: [
-				"Gameplay / networking / Editor tooling contributions per team branches.",
-				"Versioned teamwork (Git LFS, pre-push checks).",
+				"Gameplay, networking and Editor tooling contributions across team branches.",
+				"Versioned team collaboration on IUT GitLab (Git LFS, pre-push checks).",
 			],
 		},
+		learnedBullets: {
+			fr: [
+				"Prévoir un mode Solo hors ligne dès l’architecture accélère les tests des énigmes sans attendre un deuxième client.",
+				"Une distribution Windows autonome gagne à inclure une somme SHA-256 pour contrôler l’intégrité du package.",
+			],
+			en: [
+				"Supporting an offline Solo mode early speeds up puzzle testing without requiring a second client.",
+				"A standalone Windows build benefits from a SHA-256 checksum to verify package integrity.",
+			],
+		},
+		media: [
+			{
+				src: "/project-images/soulclimb-hell.webp",
+				alt: {
+					fr: "Capture en jeu de SoulClimb dans le royaume de l’Enfer.",
+					en: "In-game screenshot of SoulClimb in the Hell realm.",
+				},
+				caption: {
+					fr: "SoulClimb · Royaume de l’Enfer (Unity 6000.5 / URP 17.6).",
+					en: "SoulClimb · Hell realm (Unity 6000.5 / URP 17.6).",
+				},
+				width: 1280,
+				height: 720,
+			},
+			{
+				src: "/project-images/soulclimb-purgatory.webp",
+				alt: {
+					fr: "Vue d’ensemble du royaume du Purgatoire dans SoulClimb.",
+					en: "Overview of the Purgatory realm in SoulClimb.",
+				},
+				caption: {
+					fr: "SoulClimb · Vue d’ensemble du Purgatoire.",
+					en: "SoulClimb · Purgatory realm overview.",
+				},
+				width: 1280,
+				height: 720,
+			},
+			{
+				src: "/project-images/soulclimb-paradise.webp",
+				alt: {
+					fr: "Vue d’ensemble du royaume du Paradis dans SoulClimb.",
+					en: "Overview of the Paradise realm in SoulClimb.",
+				},
+				caption: {
+					fr: "SoulClimb · Vue d’ensemble du Paradis.",
+					en: "SoulClimb · Paradise realm overview.",
+				},
+				width: 1280,
+				height: 720,
+			},
+		],
 	},
 	{
 		slug: "reseau-securise-entreprise",
@@ -479,6 +588,31 @@ export const PROJECTS: Project[] = [
 			],
 			en: ["Design, native implementation and public repo documentation."],
 		},
+		learnedBullets: {
+			fr: [
+				"Cibler uniquement BackgroundFill dans l’arbre XAML limite l’impact sur le reste d’Explorer.",
+				"Sans service résident, le coût mémoire reste nul mais un redémarrage d’Explorer impose une réinjection.",
+			],
+			en: [
+				"Targeting only BackgroundFill in the XAML tree limits impact on the rest of Explorer.",
+				"Without a resident service, memory overhead stays zero, though an Explorer restart requires reinjection.",
+			],
+		},
+		media: [
+			{
+				src: "/project-images/taskbar-clear.png",
+				alt: {
+					fr: "Bureau Windows 11 avec barre des tâches rendue transparente par TaskbarClear.",
+					en: "Windows 11 desktop with the taskbar made transparent by TaskbarClear.",
+				},
+				caption: {
+					fr: "TaskbarClear · Barre des tâches Windows 11 transparente sans processus résident.",
+					en: "TaskbarClear · Transparent Windows 11 taskbar with no resident process.",
+				},
+				width: 1024,
+				height: 576,
+			},
+		],
 	},
 	{
 		slug: "zero-strike",
@@ -522,6 +656,44 @@ export const PROJECTS: Project[] = [
 				"Real-time network architecture, lobby/game flow, technical documentation and deployment.",
 			],
 		},
+		learnedBullets: {
+			fr: [
+				"Séparer la boucle serveur autoritaire (~60 TPS) des contrôleurs mobiles évite les désynchronisations jusqu’à 40 joueurs.",
+				"Le contrôle d’origine Socket.io, le rate limiting et la validation des entrées restent nécessaires même pour un jeu LAN.",
+			],
+			en: [
+				"Separating the ~60 TPS authoritative server loop from mobile controllers prevents desync across up to 40 players.",
+				"Socket.io origin checks, rate limiting and input validation remain necessary even for a LAN party game.",
+			],
+		},
+		media: [
+			{
+				src: "/project-images/zerostrike-ingame.png",
+				alt: {
+					fr: "Écran principal Phaser 3 de ZeroStrike pendant une partie en arène.",
+					en: "ZeroStrike Phaser 3 main display during an active arena match.",
+				},
+				caption: {
+					fr: "ZeroStrike · Écran principal Phaser 3 en partie.",
+					en: "ZeroStrike · Phaser 3 main display in game.",
+				},
+				width: 1920,
+				height: 1080,
+			},
+			{
+				src: "/project-images/zerostrike-lobby.png",
+				alt: {
+					fr: "Salon d’attente ZeroStrike affichant les joueurs connectés prêts à lancer la partie.",
+					en: "ZeroStrike lobby screen showing connected players ready to start.",
+				},
+				caption: {
+					fr: "ZeroStrike · Salon d’attente avec joueurs prêts.",
+					en: "ZeroStrike · Lobby display with ready players.",
+				},
+				width: 1920,
+				height: 1080,
+			},
+		],
 	},
 	{
 		slug: "guess-the-like",
@@ -586,11 +758,31 @@ export const PROJECTS: Project[] = [
 				"Constraint engine for group building.",
 			],
 		},
+		architectureBullets: {
+			fr: [
+				"Architecture MVC côté PHP et base MySQL partagée avec l’application desktop Java via une API REST.",
+				"Séparation entre la gestion des rôles, l’import CSV et le moteur de constitution des groupes.",
+			],
+			en: [
+				"PHP MVC backend and MySQL database shared with the Java desktop app through a REST API.",
+				"Separation between role-based access control, CSV import and the group-building engine.",
+			],
+		},
 		roleBullets: {
 			fr: [
 				"Conception et raccordement web / desktop, cadrage des contraintes.",
 			],
 			en: ["Web / desktop design and wiring, constraint scoping."],
+		},
+		learnedBullets: {
+			fr: [
+				"Un contrat REST explicite évite de dupliquer la logique métier entre le client Java et le serveur PHP.",
+				"Les contraintes d’équilibrage de groupes gagnent à être validées dès l’import CSV.",
+			],
+			en: [
+				"An explicit REST contract avoids duplicating business logic between the Java client and the PHP backend.",
+				"Group-balancing constraints are easier to enforce when validated during CSV import.",
+			],
 		},
 	},
 	{
@@ -611,9 +803,29 @@ export const PROJECTS: Project[] = [
 			fr: ["Conception OO (UML + patterns), IHM Swing, tests unitaires."],
 			en: ["OO design (UML + patterns), Swing UI, unit tests."],
 		},
+		architectureBullets: {
+			fr: [
+				"Modèle objet issu de la conception UML, séparé de l’interface graphique Swing.",
+				"Tests unitaires JUnit couvrant le modèle de collection, les listes et les notes.",
+			],
+			en: [
+				"Object model derived from UML design, separated from the Swing graphical interface.",
+				"JUnit unit tests covering the media collection, lists and ratings model.",
+			],
+		},
 		roleBullets: {
 			fr: ["Participation à la conception UML et à l’implémentation."],
 			en: ["Work on the UML design and the implementation."],
+		},
+		learnedBullets: {
+			fr: [
+				"Découpler le modèle objet de Swing facilite l’écriture de tests JUnit sans dépendre de l’interface.",
+				"Les diagrammes UML initiaux évoluent dès que l’implémentation confronte les cas limites des listes.",
+			],
+			en: [
+				"Decoupling the object model from Swing makes JUnit tests straightforward without UI dependencies.",
+				"Initial UML diagrams evolve once implementation uncovers edge cases in list management.",
+			],
 		},
 	},
 ];
