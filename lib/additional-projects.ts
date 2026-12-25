@@ -450,8 +450,8 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 			en: "I&K — local prospecting & template showcase",
 		},
 		description: {
-			fr: "Projet combinant un outil local de suivi pour démarcher des commerces sans site web et une galerie publique de 8 exemples de sites vitrines rapides et accessibles (artisans, restaurants, boutiques), hébergée sur Cloudflare Pages.",
-			en: "Project combining a local tracking tool to reach out to local shops without a website and a public gallery of 8 fast, accessible sample websites (trades, restaurants, local stores), hosted on Cloudflare Pages.",
+			fr: "Projet combinant un outil local de suivi pour démarcher des commerces sans site web (dépôt historique privé sites-commerces archivé) et une galerie publique de 8 exemples de sites vitrines rapides et accessibles (artisans, restaurants, boutiques), hébergée sur Cloudflare Pages et désormais maintenue dans un dépôt privé dédié (demo-ik).",
+			en: "Project combining a local tracking tool to reach out to local shops without a website (historical private sites-commerces repository archived) and a public gallery of 8 fast, accessible sample websites (trades, restaurants, local stores), hosted on Cloudflare Pages and now maintained in a dedicated private repository (demo-ik).",
 		},
 		techStack: [
 			"Python",
@@ -465,26 +465,26 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 		},
 		highlights: {
 			fr: [
-				"Pipeline local Python + SQLite WAL conservant la source de chaque piste, le statut de contact et les demandes d’arrêt.",
-				"Vitrine statique Astro 7 + Tailwind CSS hébergée sur Cloudflare Pages (ik-demos.pages.dev).",
+				"Pipeline local Python + SQLite WAL (dépôt historique sites-commerces archivé) conservant la source de chaque piste, le statut de contact et les demandes d’arrêt.",
+				"Vitrine statique Astro 7 + Tailwind CSS hébergée sur Cloudflare Pages (ik-demos.pages.dev), maintenue activement dans un dépôt privé dédié (demo-ik).",
 				"8 modèles en marque blanche conformes WCAG 2.2 AA pour commerces et services locaux.",
 				"Cadence d’envoi limitée, mode de simulation et séparation entre prospection locale et démo publique.",
 			],
 			en: [
-				"Local Python + SQLite WAL pipeline tracking lead provenance, contact state and opt-out requests.",
-				"Static Astro 7 + Tailwind CSS showcase deployed on Cloudflare Pages (ik-demos.pages.dev).",
+				"Local Python + SQLite WAL pipeline (historical sites-commerces repository archived) tracking lead provenance, contact state and opt-out requests.",
+				"Static Astro 7 + Tailwind CSS showcase deployed on Cloudflare Pages (ik-demos.pages.dev), actively maintained in a dedicated private repository (demo-ik).",
 				"8 WCAG 2.2 AA accessible white-label templates tailored to local businesses and trades.",
 				"Rate-limited outreach, dry-run mode and strict separation between local prospecting and the public showcase.",
 			],
 		},
 		architectureBullets: {
 			fr: [
-				"Pipeline local : collecte → qualification → SQLite WAL → préparation des relances et rapports.",
-				"Vitrine publique : génération statique Astro 7 sans base distante ni suivi intrusif sur Cloudflare Pages.",
+				"Pipeline local (sites-commerces, archivé) : collecte → qualification → SQLite WAL → préparation des relances et rapports.",
+				"Vitrine publique (demo-ik, dépôt privé actif) : génération statique Astro 7 sans base distante ni suivi intrusif sur Cloudflare Pages.",
 			],
 			en: [
-				"Local pipeline: discovery → qualification → SQLite WAL → outreach queue and reporting.",
-				"Public showcase: static Astro 7 build on Cloudflare Pages with zero remote database.",
+				"Local pipeline (sites-commerces, archived): discovery → qualification → SQLite WAL → outreach queue and reporting.",
+				"Public showcase (demo-ik, active private repository): static Astro 7 build on Cloudflare Pages with zero remote database.",
 			],
 		},
 		roleBullets: {
