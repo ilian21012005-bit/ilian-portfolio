@@ -181,9 +181,7 @@ export function CaseStudy({
 							rel="noopener noreferrer"
 							className="inline-flex items-center gap-1.5"
 						>
-							{en
-								? "Read the source and documentation on GitHub"
-								: "Consulter le code et la documentation sur GitHub"}
+							{en ? "GitHub repository (MIT)" : "Dépôt GitHub (MIT)"}
 							<ArrowUpRight size={14} aria-hidden="true" />
 						</a>
 					</p>
@@ -240,8 +238,8 @@ export function CaseStudy({
 					</h2>
 					<p>
 						{en
-							? "Portable encrypted .tar.gz archives (with SHA-256 manifest) can be verified directly in memory without extracting plaintext files to disk, alongside RFC 5545 .ics deadline exports and formula-safe CSV ledger exports. Published under the MIT license; Bubblewrap sandboxing targets Linux hosts."
-							: "Les sauvegardes chiffrées (.tar.gz avec manifeste SHA-256) peuvent être vérifiées directement en mémoire sans rien extraire sur le disque, aux côtés des exports calendrier .ics (RFC 5545) et CSV protégés contre l’injection de formules. Publié sous licence MIT ; l’isolation Bubblewrap cible Linux."}
+							? "Portable encrypted .tar.gz archives (with SHA-256 manifest) can be verified directly in memory without extracting plaintext files to disk and atomically restored via vaultdesk restore-backup, alongside RFC 5545 .ics deadline exports and formula-safe CSV ledger exports. Published under the MIT license; Bubblewrap sandboxing targets Linux hosts."
+							: "Les sauvegardes chiffrées (.tar.gz avec manifeste SHA-256) peuvent être vérifiées directement en mémoire sans rien extraire sur le disque et restaurées atomiquement via vaultdesk restore-backup, aux côtés des exports calendrier .ics (RFC 5545) et CSV protégés contre l’injection de formules. Publié sous licence MIT ; l’isolation Bubblewrap cible Linux."}
 					</p>
 					<p>
 						<a
@@ -294,8 +292,8 @@ export function CaseStudy({
 						</li>
 						<li>
 							{en
-								? "Multi-period retention pruning (GFS), single-file recovery and path-validated restores are available from both the CLI and the local web dashboard."
-								: "Le tri des anciennes sauvegardes sur plusieurs périodes (GFS), la récupération d’un fichier précis et la restauration sécurisée sont accessibles en ligne de commande ou via le tableau de bord web local."}
+								? "Multi-period retention pruning (GFS), single-file recovery (restore-file CLI) and path-validated restores are available from both the CLI and the local web dashboard."
+								: "Le tri des anciennes sauvegardes sur plusieurs périodes (GFS), la récupération d’un fichier précis (commande CLI restore-file) et la restauration sécurisée sont accessibles en ligne de commande ou via le tableau de bord web local."}
 						</li>
 					</ul>
 				</section>

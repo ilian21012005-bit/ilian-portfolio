@@ -139,8 +139,8 @@ export const PRESENTATION: Record<string, ProjectPresentation> = {
 	karu: {
 		category: "software",
 		context: {
-			fr: "Projet personnel · Windows",
-			en: "Personal project · Windows",
+			fr: "Projet personnel · Windows · Open source (MIT)",
+			en: "Personal project · Windows · Open source (MIT)",
 		},
 		outcome: {
 			fr: "Enregistrer les dernières minutes de jeu avec un raccourci.",
@@ -150,8 +150,8 @@ export const PRESENTATION: Record<string, ProjectPresentation> = {
 	"taskbar-clear": {
 		category: "software",
 		context: {
-			fr: "Projet personnel · Open source",
-			en: "Personal project · Open source",
+			fr: "Projet personnel · Open source (MIT)",
+			en: "Personal project · Open source (MIT)",
 		},
 		outcome: {
 			fr: "Une barre des tâches transparente, sans processus résident.",
@@ -172,8 +172,8 @@ export const PRESENTATION: Record<string, ProjectPresentation> = {
 	"zero-strike": {
 		category: "games",
 		context: {
-			fr: "Projet personnel · Multijoueur LAN",
-			en: "Personal project · LAN multiplayer",
+			fr: "Projet personnel · LAN · Open source (MIT)",
+			en: "Personal project · LAN · Open source (MIT)",
 		},
 		outcome: {
 			fr: "Le grand écran devient le terrain. Les téléphones, les manettes.",
@@ -183,8 +183,8 @@ export const PRESENTATION: Record<string, ProjectPresentation> = {
 	"guess-the-like": {
 		category: "games",
 		context: {
-			fr: "Projet personnel · Web (archivé)",
-			en: "Personal project · Web (archived)",
+			fr: "Projet personnel · Web (dépôt archivé, privé)",
+			en: "Personal project · Web (archived private repo)",
 		},
 		outcome: {
 			fr: "Un jeu de groupe synchronisé par WebSocket.",

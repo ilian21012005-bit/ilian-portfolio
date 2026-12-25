@@ -3,6 +3,7 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { describe, it } from "node:test";
+import { ADDITIONAL_PROJECTS } from "@/lib/additional-projects";
 import { CONTACT } from "@/lib/contact";
 import { PRESENTATION, presentationFor } from "@/lib/project-presentation";
 import { PROJECTS, getProject, requireProject } from "@/lib/projects";
@@ -296,5 +297,109 @@ describe("portfolio finite-domain invariants and regression suite", () => {
 			/className="bento-arrow"[\s\S]*?aria-label=/,
 			"Showcase Dossier/Fiche links on /projets must carry contextual aria-label (WCAG 2.4.4)",
 		);
+	});
+
+	it("source files contain zero Windows user paths, zero plaintext FR mobile numbers, and zero private GitHub repo links", () => {
+		const PRIVATE_REPOS = [
+			"guess-the-like",
+			"gym-qr",
+			"server-bots",
+			"demo-ik",
+			"sites-commerces",
+			"job-etudiant",
+			"IUT",
+			"agy-setup",
+			"gns3-datatricks-site-to-site",
+		];
+		const windowsPathRe = /[A-Za-z]:\\Users\\/i;
+		const frMobileRe = /(?<![\d.])(?:\+33[\s.-]?[67]|0[67])(?:[\s.-]?\d{2}){4}(?!\d)/;
+		const privateRepoRe = new RegExp(
+			`github\\.com/ilian21012005-bit/(?:${PRIVATE_REPOS.join("|")})(?:[/?#"'\\s)\\]]|$)`,
+			"i",
+		);
+
+		const textExts = [".ts", ".tsx", ".mjs", ".js", ".json", ".css", ".md", ".txt"];
+		const scanDirs = ["app", "components", "lib", "messages", "scripts"];
+		const filesToScan: string[] = [];
+		for (const dir of scanDirs) {
+			const fullDir = path.join(ROOT, dir);
+			if (!fs.existsSync(fullDir)) continue;
+			for (const ext of textExts) {
+				filesToScan.push(...walkFiles(fullDir, ext));
+			}
+		}
+		for (const rootFile of ["README.md", "AGENTS.md", "next.config.js"]) {
+			const full = path.join(ROOT, rootFile);
+			if (fs.existsSync(full)) filesToScan.push(full);
+		}
+
+		for (const file of filesToScan) {
+			const rel = path.relative(ROOT, file);
+			const content = fs.readFileSync(file, "utf8");
+			assert.equal(
+				windowsPathRe.test(content),
+				false,
+				`Windows user path found in ${rel}`,
+			);
+			assert.equal(
+				frMobileRe.test(content),
+				false,
+				`Plaintext French mobile number found in ${rel}`,
+			);
+			assert.equal(
+				privateRepoRe.test(content),
+				false,
+				`Private GitHub repository link found in ${rel}`,
+			);
+		}
+
+		for (const project of PROJECTS) {
+			if (project.links?.repo) {
+				assert.equal(
+					privateRepoRe.test(project.links.repo),
+					false,
+					`Private repo link on ${project.slug}: ${project.links.repo}`,
+				);
+				assert.equal(
+					/git\.iut-orsay\.fr/i.test(project.links.repo),
+					false,
+					`Auth-walled git.iut-orsay.fr link on ${project.slug}: ${project.links.repo}`,
+				);
+			}
+		}
+
+		const guessTheLike = requireProject("guess-the-like");
+		assert.equal(guessTheLike.links?.repo, undefined);
+		assert.match(guessTheLike.description.fr, /archivé/i);
+		assert.match(guessTheLike.description.fr, /privé/i);
+		assert.match(guessTheLike.description.en, /archived/i);
+		assert.match(guessTheLike.description.en, /private/i);
+	});
+
+	it("all local media referenced in PROJECTS and ADDITIONAL_PROJECTS exist under public/ and weigh < 400 KiB", () => {
+		const MAX_BYTES = 400 * 1024;
+		const seen = new Set<string>();
+		const allProjects = [...PROJECTS, ...ADDITIONAL_PROJECTS];
+		for (const project of allProjects) {
+			for (const item of project.media ?? []) {
+				if (seen.has(item.src)) continue;
+				seen.add(item.src);
+				assert.ok(
+					item.src.startsWith("/"),
+					`Expected local public path for ${project.slug}: ${item.src}`,
+				);
+				const assetPath = path.join(ROOT, "public", item.src.replace(/^\//, ""));
+				assert.ok(
+					fs.existsSync(assetPath),
+					`Missing media asset for ${project.slug}: ${item.src}`,
+				);
+				const size = fs.statSync(assetPath).size;
+				assert.ok(
+					size > 0 && size < MAX_BYTES,
+					`Media asset ${item.src} (${project.slug}) size ${size} bytes must be > 0 and < ${MAX_BYTES} bytes (400 KiB)`,
+				);
+			}
+		}
+		assert.ok(seen.size > 0, "Expected at least one referenced local media asset");
 	});
 });
