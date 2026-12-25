@@ -93,18 +93,27 @@ export class SlidingWindowLimiter {
 	}
 }
 
-export function getClientIp(request: Request): string {
-	const vercelForwarded = request.headers.get("x-vercel-forwarded-for");
-	if (vercelForwarded) {
-		const first = vercelForwarded.split(",")[0]?.trim();
-		if (first) return first.slice(0, 64);
+export function getClientIp(
+	request: Request,
+	trustVercelHeader = process.env.VERCEL === "1",
+): string {
+	if (trustVercelHeader) {
+		const vercelForwarded = request.headers.get("x-vercel-forwarded-for");
+		if (vercelForwarded) {
+			const first = vercelForwarded.split(",")[0]?.trim();
+			if (first) return first.slice(0, 64);
+		}
 	}
 	const realIp = request.headers.get("x-real-ip")?.trim();
 	if (realIp) return realIp.slice(0, 64);
 	const forwardedFor = request.headers.get("x-forwarded-for");
 	if (forwardedFor) {
-		const first = forwardedFor.split(",")[0]?.trim();
-		if (first) return first.slice(0, 64);
+		const parts = forwardedFor
+			.split(",")
+			.map((part) => part.trim())
+			.filter(Boolean);
+		const rightmost = parts[parts.length - 1];
+		if (rightmost) return rightmost.slice(0, 64);
 	}
 	return "unknown";
 }
@@ -296,7 +305,14 @@ export function isUpstreamSuccess(payload: unknown): boolean {
 		return false;
 	}
 	const record = payload as Record<string, unknown>;
-	if (record.success === false || record.success === "false" || record.errors) {
+	if (
+		record.success === false ||
+		record.success === "false" ||
+		record.ok === false ||
+		record.ok === "false" ||
+		Boolean(record.errors) ||
+		Boolean(record.error)
+	) {
 		return false;
 	}
 	return true;

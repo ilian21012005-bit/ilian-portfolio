@@ -34,7 +34,9 @@ export default async function Contact({
 	setRequestLocale(locale);
 	const en = locale === "en";
 	const t = await getTranslations("Contact");
-	const provider = process.env.FORMSPREE_ID ? "Formspree" : "FormSubmit";
+	const provider = process.env.FORMSPREE_ID?.trim()
+		? "Formspree"
+		: "FormSubmit";
 
 	return (
 		<PageLayout>

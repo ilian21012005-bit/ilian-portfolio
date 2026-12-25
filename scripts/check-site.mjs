@@ -64,8 +64,27 @@ for (const locale of ["fr", "en"]) {
     );
   }
 }
-for (const path of ["/fr/projets/inexistant", "/fr/inexistant", "/de"]) {
-  assert.equal((await get(path)).status, 404, path);
+for (const path of ["/fr/projets/inexistant", "/fr/inexistant", "/en/inexistant", "/de"]) {
+  const resp = await get(path);
+  assert.equal(resp.status, 404, path);
+  if (path === "/en/inexistant") {
+    const html404 = await resp.text();
+    assert(
+      html404.includes("Back home") &&
+        (html404.includes('href="/en"') ||
+          html404.includes('\\"href\\":\\"/en\\"')),
+      "La 404 /en/inexistant doit proposer un lien de retour vers /en.",
+    );
+  }
+  if (path === "/fr/inexistant") {
+    const html404 = await resp.text();
+    assert(
+      html404.includes("Retour") &&
+        (html404.includes('href="/fr"') ||
+          html404.includes('\\"href\\":\\"/fr\\"')),
+      "La 404 /fr/inexistant doit proposer un lien de retour vers /fr.",
+    );
+  }
 }
 for (const path of [
   "/CV-Ilian-Stage-SOC-Reseau.pdf",
@@ -90,8 +109,10 @@ for (const path of [
 const llms = await (await get("/llms.txt")).text();
 assert(
   llms.includes("github.com/ilian21012005-bit/vaultdesk") &&
-    llms.includes("github.com/ilian21012005-bit/snapvault"),
-  "/llms.txt doit référencer les dépôts publics VaultDesk et SnapVault.",
+    llms.includes("github.com/ilian21012005-bit/snapvault") &&
+    llms.includes("/en/projets/vaultdesk") &&
+    llms.includes("/en/projets/snapvault"),
+  "/llms.txt doit référencer les dépôts publics VaultDesk/SnapVault et les liens EN.",
 );
 const vaultDetail = await (await get("/fr/projets/vaultdesk")).text();
 assert(
