@@ -5,8 +5,8 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 		slug: "vaultdesk",
 		title: { fr: "VaultDesk", en: "VaultDesk" },
 		description: {
-			fr: "Coffre-fort personnel pour classer ses factures, suivre ses dépenses et ses échéances directement sur son ordinateur, sans service en ligne ni programme permanent en arrière-plan. Les données restent chiffrées sur le disque (AES-256-GCM, Argon2id) et ne sont manipulées qu’en mémoire vive pendant la session.",
-			en: "Personal vault to organize invoices, track budgets and monitor deadlines directly on your computer, with no cloud service or background daemon. Data stays encrypted on disk (AES-256-GCM, Argon2id) and is only decrypted in memory while the session is open.",
+			fr: "Coffre-fort personnel open source (MIT) pour classer ses factures, suivre ses dépenses multi-devises et ses échéances (.ics) directement sur son ordinateur, sans service en ligne ni programme permanent en arrière-plan. Les données restent chiffrées sur le disque (AES-256-GCM, Argon2id) et ne sont manipulées qu’en mémoire vive pendant la session.",
+			en: "Open-source (MIT) personal vault to organize invoices, track multi-currency expenses and export deadlines (.ics) directly on your computer, with no cloud service or background daemon. Data stays encrypted on disk (AES-256-GCM, Argon2id) and is only decrypted in memory while the session is open.",
 		},
 		techStack: [
 			"Python 3.14+",
@@ -16,22 +16,25 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 			"Bubblewrap",
 			"Starlette",
 		],
+		links: {
+			repo: "https://github.com/ilian21012005-bit/vaultdesk",
+		},
 		highlights: {
 			fr: [
 				"Chiffrement AES-256-GCM, dérivation Argon2id et sous-clés HKDF-SHA256 séparées par domaine (k_db, k_blob, k_id, k_audit).",
 				"Base de recherche SQLite FTS5 maintenue uniquement en mémoire vive (deserialize/serialize) : aucune donnée en clair écrite sur disque.",
-				"Journal d’audit audit.jsonl protégé contre la modification (chaînage HMAC-SHA256) et montants financiers exacts en centimes entiers (Decimal).",
+				"Journal d’audit audit.jsonl protégé contre la modification (chaînage HMAC-SHA256), montants financiers exacts en centimes entiers (Decimal) et export calendrier .ics (RFC 5545) / CSV protégé contre l’injection de formules.",
 				"Lecture des fichiers PDF dans un environnement isolé sans accès réseau ni fichiers hôtes (Bubblewrap / bwrap, prlimit, pdftotext).",
-				"Interface locale sur 127.0.0.1 (Starlette) : lien d’ouverture à usage unique, cookies protégés (HttpOnly/SameSite=Strict), jeton CSRF en RAM et CSP stricte.",
-				"Sauvegarde portable chiffrée (.tar.gz) vérifiable en mémoire sans extraction sur disque.",
+				"Interface locale sur 127.0.0.1 (Starlette) : lien d’ouverture à usage unique, cookies protégés (HttpOnly/SameSite=Strict), jeton CSRF en RAM, verrouillage instantané et CSP stricte.",
+				"Sauvegarde portable chiffrée (.tar.gz + manifeste SHA-256) vérifiable en mémoire sans extraction sur disque.",
 			],
 			en: [
 				"AES-256-GCM encryption, Argon2id KDF and HKDF-SHA256 domain-separated subkeys (k_db, k_blob, k_id, k_audit).",
 				"RAM-only SQLite FTS5 search index via deserialize/serialize: no plaintext database pages ever touch disk.",
-				"Tamper-evident audit.jsonl log (HMAC-SHA256 chained) and exact integer Money cents backed by Decimal.",
+				"Tamper-evident audit.jsonl log (HMAC-SHA256 chained), exact integer Money cents backed by Decimal, RFC 5545 .ics deadline export and formula-safe CSV ledger export.",
 				"Untrusted PDF text extraction isolated without network or host filesystem access (Bubblewrap / bwrap, prlimit, pdftotext).",
-				"Hardened local 127.0.0.1 Starlette UI: one-time launch URL, HttpOnly/SameSite=Strict cookies, RAM CSRF token and strict CSP.",
-				"Portable encrypted .tar.gz backup verified in memory without disk extraction.",
+				"Hardened local 127.0.0.1 Starlette UI: one-time launch URL, HttpOnly/SameSite=Strict cookies, RAM CSRF token, one-click session lock and strict CSP.",
+				"Portable encrypted .tar.gz backup with SHA-256 manifest verified in memory without disk extraction.",
 			],
 		},
 		architectureBullets: {
@@ -71,8 +74,8 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 		slug: "snapvault",
 		title: { fr: "SnapVault", en: "SnapVault" },
 		description: {
-			fr: "Outil de sauvegarde local conçu pour conserver l’historique de ses fichiers sans stocker deux fois les mêmes données et vérifier automatiquement qu’aucun fichier ne s’est dégradé avec le temps. Écrit en Python 3.12+ avec la seule bibliothèque standard, sans dépendance externe ni programme en arrière-plan.",
-			en: "Local backup tool built to keep file history without storing duplicate data and automatically detect silent file corruption over time. Written in Python 3.12+ using only the standard library, with zero external dependencies or background daemons.",
+			fr: "Outil de sauvegarde local open source (MIT) conçu pour conserver l’historique de ses fichiers sans stocker deux fois les mêmes données et vérifier automatiquement qu’aucun fichier ne s’est dégradé avec le temps. Écrit en Python 3.12+ avec la seule bibliothèque standard, sans dépendance externe ni programme en arrière-plan.",
+			en: "Open-source (MIT) local backup engine built to keep file history without storing duplicate data and automatically detect silent file corruption over time. Written in Python 3.12+ using only the standard library, with zero external dependencies or background daemons.",
 		},
 		techStack: [
 			"Python 3.12+ (stdlib)",
@@ -81,6 +84,9 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 			"zlib",
 			"CLI & Web UI",
 		],
+		links: {
+			repo: "https://github.com/ilian21012005-bit/snapvault",
+		},
 		highlights: {
 			fr: [
 				"Bibliothèque standard Python 3.12+ uniquement : aucune installation tierce requise pour sauvegarder ou restaurer.",
@@ -333,15 +339,16 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 			en: "Career Copilot FR",
 		},
 		description: {
-			fr: "Application ouverte (AGPL-3.0) pour centraliser ses recherches de stage, d’alternance ou de job étudiant directement sur son PC, sans envoyer de données personnelles à un serveur externe. Elle classe les offres selon des critères transparents, génère des dossiers CV/lettre et propose une démo en ligne sans inscription.",
-			en: "Open-source (AGPL-3.0) desktop web app to manage internship, apprenticeship and student job searches locally, without sending personal data to external servers. It ranks offers with transparent criteria, generates CV and cover letter kits and offers a no-signup online demo.",
+			fr: "Application ouverte (AGPL-3.0) pour centraliser ses recherches de stage, d’alternance ou de job étudiant directement sur son PC, sans envoyer de données personnelles à un serveur externe. Elle classe les offres selon des critères transparents, compile des dossiers PDF A4 (Typst), embarque un conteneur Docker durci et propose une démo en ligne sans inscription.",
+			en: "Open-source (AGPL-3.0) desktop web app to manage internship, apprenticeship and student job searches locally, without sending personal data to external servers. It ranks offers with transparent criteria, builds Typst A4 PDF application kits, ships a hardened Docker setup and offers a no-signup online demo.",
 		},
 		techStack: [
 			"Python 3.12+",
 			"FastAPI",
+			"React 19",
 			"SQLite WAL / FTS5",
-			"SIRENE",
-			"PDF / DOCX",
+			"Typst PDF",
+			"Docker",
 			"AGPL-3.0",
 		],
 		links: {
@@ -350,28 +357,28 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 		},
 		highlights: {
 			fr: [
-				"Fonctionnement 100 % local sur l’ordinateur : aucun pistage ni envoi de données personnelles à des serveurs tiers (AGPL-3.0).",
-				"Filtrage sur deux zones géographiques et score explicable (XAI) détaillant critère par critère pourquoi une offre est prioritaire.",
-				"Recherche rapide dans les offres, notes et candidatures grâce à SQLite WAL + FTS5.",
-				"Génération automatique de dossiers CV et lettres de motivation en PDF/DOCX, et repérage de PME locales via le répertoire SIRENE.",
-				"Interface web locale (FastAPI sur 127.0.0.1:8765) et démonstration en ligne sur GitHub Pages avec profil fictif sans inscription.",
+				"Fonctionnement 100 % local sans envoi de données personnelles à des serveurs tiers (AGPL-3.0), avec image Docker durcie (non-root, read-only, cap_drop ALL) et installation PyPI / uvx.",
+				"Filtrage sur deux zones géographiques, filtre anti-ESN et score explicable (XAI) détaillant critère par critère pourquoi une offre est prioritaire.",
+				"Recherche rapide dans les offres, notes et candidatures grâce à SQLite WAL + FTS5 et connecteurs légaux (France Travail v2, La Bonne Boîte v2, SIRENE).",
+				"Coffre CV PDF (0600), compilation locale de lettres A4 en PDF via Typst, extension navigateur Co-pilot MV3 et serveur MCP stdio (career-copilot-mcp).",
+				"Interface web locale React 19 / FastAPI (127.0.0.1:8765) et démonstration statique sur GitHub Pages avec profil fictif sans inscription.",
 			],
 			en: [
-				"100% local execution with zero telemetry or personal-data (PII) egress, published under AGPL-3.0.",
-				"Dual-zone geographic filtering and explainable (XAI) scoring showing criterion by criterion why an offer ranks high.",
-				"Fast SQLite WAL + FTS5 full-text lookup across offers, notes and applications.",
-				"Automated PDF/DOCX CV and cover-letter kits plus local SME prospecting backed by the French SIRENE registry.",
-				"Local FastAPI UI (127.0.0.1:8765) paired with a static GitHub Pages sandbox (Alex Martin demo profile, zero registration).",
+				"100% local execution with zero personal-data (PII) egress (AGPL-3.0), hardened Docker image (non-root, read-only, cap_drop ALL) and PyPI / uvx install.",
+				"Dual-zone geographic filtering, staffing-agency filter and explainable (XAI) scoring showing criterion by criterion why an offer ranks high.",
+				"Fast SQLite WAL + FTS5 full-text lookup across offers, notes and applications backed by legal connectors (France Travail v2, La Bonne Boîte v2, SIRENE).",
+				"Local 0600 PDF CV vault, Typst A4 cover-letter compilation, MV3 Co-pilot browser extension and local MCP stdio server (career-copilot-mcp).",
+				"Local React 19 / FastAPI UI (127.0.0.1:8765) paired with a static GitHub Pages sandbox (Alex Martin demo profile, zero registration).",
 			],
 		},
 		architectureBullets: {
 			fr: [
-				"Collecte et normalisation → filtrage bizone + score XAI → SQLite WAL/FTS5 → dossiers PDF/DOCX et prospection SIRENE.",
-				"Séparation nette entre le moteur Python local et la vitrine de démonstration statique sans backend.",
+				"Collecte légale et normalisation → filtrage bizone + score XAI → SQLite WAL/FTS5 → dossiers PDF A4 (Typst) et prospection PME SIRENE.",
+				"Séparation nette entre le moteur FastAPI + React 19 local (ou Docker durci) et la vitrine de démonstration statique sans backend.",
 			],
 			en: [
-				"Ingestion & normalization → dual-zone filtering + XAI scoring → SQLite WAL/FTS5 → PDF/DOCX kits and SIRENE prospecting.",
-				"Clean split between the local Python FastAPI engine and the static backend-free sandbox demo.",
+				"Legal ingestion & normalization → dual-zone filtering + XAI scoring → SQLite WAL/FTS5 → Typst A4 PDF kits and SIRENE SME prospecting.",
+				"Clean split between the local FastAPI + React 19 engine (or hardened Docker container) and the static backend-free sandbox demo.",
 			],
 		},
 		roleBullets: {

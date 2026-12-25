@@ -32,8 +32,8 @@ export const PRESENTATION: Record<string, ProjectPresentation> = {
 	vaultdesk: {
 		category: "security",
 		context: {
-			fr: "Projet personnel · Coffre local & finance",
-			en: "Personal project · Local vault & finance",
+			fr: "Projet personnel · Open source (MIT)",
+			en: "Personal project · Open source (MIT)",
 		},
 		outcome: {
 			fr: "Coffre local chiffré sans cloud ni démon : AES-256-GCM, Argon2id, sous-clés HKDF-SHA256, SQLite FTS5 en RAM et parsing PDF isolé sous Bubblewrap.",
@@ -43,8 +43,8 @@ export const PRESENTATION: Record<string, ProjectPresentation> = {
 	snapvault: {
 		category: "infrastructure",
 		context: {
-			fr: "Projet personnel · Stockage & sauvegarde",
-			en: "Personal project · Storage & backup",
+			fr: "Projet personnel · Open source (MIT)",
+			en: "Personal project · Open source (MIT)",
 		},
 		outcome: {
 			fr: "Moteur de sauvegarde dédupliqué (Gear CDC, SHA-256, écritures atomiques, contrôle anti-bitrot) écrit uniquement avec la bibliothèque standard Python 3.12+.",
@@ -182,7 +182,10 @@ export const PRESENTATION: Record<string, ProjectPresentation> = {
 	},
 	"guess-the-like": {
 		category: "games",
-		context: { fr: "Projet personnel · Web", en: "Personal project · Web" },
+		context: {
+			fr: "Projet personnel · Web (archivé)",
+			en: "Personal project · Web (archived)",
+		},
 		outcome: {
 			fr: "Un jeu de groupe synchronisé par WebSocket.",
 			en: "A group game synchronized over WebSocket.",

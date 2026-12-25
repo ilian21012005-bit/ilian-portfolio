@@ -239,4 +239,62 @@ describe("portfolio finite-domain invariants and regression suite", () => {
 		assert.ok(String(pkg.dependencies.next).startsWith("16."));
 		assert.equal(fs.existsSync(path.join(ROOT, ".cursor")), false);
 	});
+
+	it("public GitHub flagship repos carry valid repo links and accurate CaseStudy copy", () => {
+		const expectedPublicRepos: Record<string, string> = {
+			vaultdesk: "https://github.com/ilian21012005-bit/vaultdesk",
+			snapvault: "https://github.com/ilian21012005-bit/snapvault",
+			"career-copilot-fr":
+				"https://github.com/ilian21012005-bit/career-copilot-fr",
+			karu: "https://github.com/ilian21012005-bit/karu",
+			"taskbar-clear": "https://github.com/ilian21012005-bit/taskbar-clear",
+			"zero-strike": "https://github.com/ilian21012005-bit/ZeroStrike",
+		};
+		for (const [slug, url] of Object.entries(expectedPublicRepos)) {
+			const project = requireProject(slug);
+			assert.equal(
+				project.links?.repo,
+				url,
+				`Expected public GitHub link for ${slug}`,
+			);
+		}
+
+		const caseStudySrc = fs.readFileSync(
+			path.join(ROOT, "components", "CaseStudy.tsx"),
+			"utf8",
+		);
+		assert.equal(
+			/dépôt reste privé|repository remains private|dépôt privé|private repository/i.test(
+				caseStudySrc,
+			),
+			false,
+			"CaseStudy.tsx must not describe public VaultDesk/SnapVault repos as private",
+		);
+		assert.equal(
+			/\bDOCX\b/.test(caseStudySrc),
+			false,
+			"CaseStudy.tsx must reflect Typst PDF instead of legacy DOCX for career-copilot-fr",
+		);
+	});
+
+	it("OG/Twitter root routes stay static-compatible and showcase links carry accessible labels", () => {
+		for (const file of ["app/opengraph-image.tsx", "app/twitter-image.tsx"]) {
+			const src = fs.readFileSync(path.join(ROOT, file), "utf8");
+			assert.equal(
+				src.includes('runtime = "edge"'),
+				false,
+				`${file} should not force edge runtime (disables static generation in Next 16)`,
+			);
+		}
+
+		const projetsPageSrc = fs.readFileSync(
+			path.join(ROOT, "app", "[locale]", "projets", "page.tsx"),
+			"utf8",
+		);
+		assert.match(
+			projetsPageSrc,
+			/className="bento-arrow"[\s\S]*?aria-label=/,
+			"Showcase Dossier/Fiche links on /projets must carry contextual aria-label (WCAG 2.4.4)",
+		);
+	});
 });

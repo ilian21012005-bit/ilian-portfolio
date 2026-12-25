@@ -5,10 +5,12 @@ export function NotFoundScreen({
 	code,
 	label,
 	back,
+	href = "/",
 }: {
 	code: string;
 	label: string;
 	back: string;
+	href?: string;
 }) {
 	return (
 		<main
@@ -25,7 +27,7 @@ export function NotFoundScreen({
 				</h1>
 				<p className="mt-4 text-base text-muted">{label}</p>
 				<div className="mt-8 border-t border-line pt-6">
-					<Link href="/" className="button-primary">
+					<Link href={href} className="button-primary">
 						<ArrowLeft size={15} aria-hidden="true" />
 						{back}
 					</Link>

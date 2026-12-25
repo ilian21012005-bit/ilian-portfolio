@@ -72,6 +72,12 @@ for (const path of [
   "/CV-Ilian-Internship-SOC-Network.pdf",
   "/opengraph-image",
   "/twitter-image",
+  "/fr/opengraph-image",
+  "/en/opengraph-image",
+  "/fr/twitter-image",
+  "/en/twitter-image",
+  "/llms.txt",
+  "/robots.txt",
   "/project-images/dreamshift-bureau.jpg",
   "/project-images/lab-gns3.png",
   "/project-images/karu-app.png",
@@ -81,6 +87,19 @@ for (const path of [
 ]) {
   assert.equal((await get(path)).status, 200, path);
 }
+const llms = await (await get("/llms.txt")).text();
+assert(
+  llms.includes("github.com/ilian21012005-bit/vaultdesk") &&
+    llms.includes("github.com/ilian21012005-bit/snapvault"),
+  "/llms.txt doit référencer les dépôts publics VaultDesk et SnapVault.",
+);
+const vaultDetail = await (await get("/fr/projets/vaultdesk")).text();
+assert(
+  vaultDetail.includes('type="application/ld+json"') &&
+    vaultDetail.includes("SoftwareSourceCode") &&
+    vaultDetail.includes("BreadcrumbList"),
+  "JSON-LD SoftwareSourceCode + BreadcrumbList manquant sur /fr/projets/vaultdesk.",
+);
 const home = await get("/fr");
 assert.equal(home.headers.get("x-content-type-options"), "nosniff");
 assert.equal(home.headers.get("x-frame-options"), "DENY");

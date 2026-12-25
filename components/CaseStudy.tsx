@@ -234,12 +234,25 @@ export function CaseStudy({
 				</section>
 				<section>
 					<h2>
-						{en ? "Portable backup and scope" : "Sauvegarde portable et périmètre"}
+						{en
+							? "Portable backup, exports and repository"
+							: "Sauvegarde portable, exports et dépôt"}
 					</h2>
 					<p>
 						{en
-							? "Portable encrypted .tar.gz archives can be checked directly in memory without extracting plaintext files to disk. The repository remains private; Bubblewrap sandboxing targets Linux hosts."
-							: "Les sauvegardes chiffrées (.tar.gz) peuvent être vérifiées directement en mémoire sans rien extraire sur le disque. Le dépôt reste privé et l’isolation Bubblewrap cible Linux."}
+							? "Portable encrypted .tar.gz archives (with SHA-256 manifest) can be verified directly in memory without extracting plaintext files to disk, alongside RFC 5545 .ics deadline exports and formula-safe CSV ledger exports. Published under the MIT license; Bubblewrap sandboxing targets Linux hosts."
+							: "Les sauvegardes chiffrées (.tar.gz avec manifeste SHA-256) peuvent être vérifiées directement en mémoire sans rien extraire sur le disque, aux côtés des exports calendrier .ics (RFC 5545) et CSV protégés contre l’injection de formules. Publié sous licence MIT ; l’isolation Bubblewrap cible Linux."}
+					</p>
+					<p>
+						<a
+							href="https://github.com/ilian21012005-bit/vaultdesk"
+							target="_blank"
+							rel="noopener noreferrer"
+							className="inline-flex items-center gap-1.5"
+						>
+							{en ? "GitHub repository (MIT)" : "Dépôt GitHub (MIT)"}
+							<ArrowUpRight size={14} aria-hidden="true" />
+						</a>
 					</p>
 				</section>
 			</div>
@@ -287,11 +300,22 @@ export function CaseStudy({
 					</ul>
 				</section>
 				<section>
-					<h2>{en ? "Scope and limits" : "Périmètre et limites"}</h2>
+					<h2>{en ? "Repository and limits" : "Dépôt et périmètre"}</h2>
 					<p>
 						{en
-							? "Private repository built for local disks and removable drives; remote cloud object-store sync is outside its current scope."
-							: "Dépôt privé conçu pour les disques locaux et supports amovibles ; la synchronisation vers un stockage cloud distant n’est pas intégrée."}
+							? "Open-source (MIT) engine designed for local disks and removable drives; remote cloud object-store sync is intentionally outside its current scope."
+							: "Moteur open source (MIT) conçu pour les disques locaux et supports amovibles ; la synchronisation vers un stockage cloud distant n’est volontairement pas intégrée."}
+					</p>
+					<p>
+						<a
+							href="https://github.com/ilian21012005-bit/snapvault"
+							target="_blank"
+							rel="noopener noreferrer"
+							className="inline-flex items-center gap-1.5"
+						>
+							{en ? "GitHub repository (MIT)" : "Dépôt GitHub (MIT)"}
+							<ArrowUpRight size={14} aria-hidden="true" />
+						</a>
 					</p>
 				</section>
 			</div>
@@ -324,13 +348,13 @@ export function CaseStudy({
 						</li>
 						<li>
 							{en
-								? "Automatic preparation of PDF and DOCX CV/cover-letter kits alongside SME prospecting backed by the French SIRENE registry."
-								: "Préparation automatique des dossiers CV et lettres en PDF/DOCX, complétée par la recherche d’entreprises locales via le répertoire SIRENE."}
+								? "Local 0600 PDF CV vault and Typst A4 cover-letter compilation alongside SME prospecting backed by SIRENE, France Travail v2 and La Bonne Boîte v2."
+								: "Coffre CV PDF local (0600) et compilation locale de lettres A4 via Typst, complétés par la prospection PME (SIRENE, France Travail v2, La Bonne Boîte v2)."}
 						</li>
 						<li>
 							{en
-								? "Local FastAPI web interface (127.0.0.1:8765) for real use, plus a static GitHub Pages sandbox (Alex Martin demo profile, zero registration)."
-								: "Interface web locale (FastAPI sur 127.0.0.1:8765) pour un usage réel, accompagnée d’une démo interactive en ligne sans inscription (profil fictif Alex Martin)."}
+								? "Local React 19 / FastAPI UI (127.0.0.1:8765), hardened Docker setup (read-only, non-root), MV3 browser extension, MCP stdio server and a static GitHub Pages sandbox (Alex Martin demo profile, zero registration)."
+								: "Interface React 19 / FastAPI locale (127.0.0.1:8765), déploiement Docker durci (read-only, non-root), extension MV3, serveur MCP stdio et démo interactive en ligne sans inscription (profil fictif Alex Martin)."}
 						</li>
 					</ul>
 				</section>

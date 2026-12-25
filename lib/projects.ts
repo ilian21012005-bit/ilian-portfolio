@@ -562,14 +562,14 @@ export const PROJECTS: Project[] = [
 		},
 		highlights: {
 			fr: [
-				"Injection minimale dans Explorer, pas de service en fond.",
-				"Cible uniquement le fond de la barre (BackgroundFill).",
-				"Open source, sans télémétrie ni réseau.",
+				"Injection one-shot au logon / déverrouillage (~200 ms), aucun service résident en arrière-plan.",
+				"Cible uniquement le fond et la bordure de la barre (BackgroundFill / BackgroundStroke) sur Windows 11 22H2–25H2.",
+				"Open source (MIT), vérification par sommes SHA-256, sans télémétrie ni accès réseau.",
 			],
 			en: [
-				"Minimal injection into Explorer, no background service.",
-				"Only the taskbar background (BackgroundFill) is targeted.",
-				"Open source, no telemetry, no network.",
+				"One-shot injection at logon / unlock (~200 ms), with no resident background service.",
+				"Targets only the taskbar background and stroke (BackgroundFill / BackgroundStroke) on Windows 11 22H2–25H2.",
+				"Open source (MIT), SHA-256 binary checksums, no telemetry and no network access.",
 			],
 		},
 		architectureBullets: {
