@@ -627,14 +627,14 @@ export const PROJECTS: Project[] = [
 			fr: [
 				"Serveur autoritaire (~60 TPS) : l’état de partie n’est pas décidé par le client.",
 				"Hub LAN : écran principal et manettes mobiles.",
-				"CORS, origines Socket.io, rate limiting, validation des entrées.",
-				"Open source (MIT), déployable avec Docker et Render.",
+				"CORS, origines Socket.io, rate limiting, validation des entrées et 0 vulnérabilité en production (npm audit --omit=dev).",
+				"Release v1.0.0 publiée sur GitHub (MIT + NOTICE.md, archive dist + CHECKSUMS.sha256) : −1 328 fichiers Kenney dupliqués purgés et assets WebP (−95,5 %).",
 			],
 			en: [
 				"Authoritative server (~60 TPS): game state is not decided by the client.",
 				"LAN hub: main display and mobile controllers.",
-				"CORS, Socket.io origins, rate limiting, input validation.",
-				"Open source (MIT), deployable with Docker and Render.",
+				"CORS, Socket.io origins, rate limiting, input validation and 0 production vulnerabilities (npm audit --omit=dev).",
+				"v1.0.0 published on GitHub Releases (MIT + NOTICE.md, dist tarball + CHECKSUMS.sha256): 1,328 duplicate Kenney files removed and WebP assets (−95.5%).",
 			],
 		},
 		architectureBullets: {

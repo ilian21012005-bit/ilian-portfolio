@@ -26,7 +26,8 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 				"Journal d’audit audit.jsonl protégé contre la modification (chaînage HMAC-SHA256), montants financiers exacts en centimes entiers (Decimal) et export calendrier .ics (RFC 5545) / CSV protégé contre l’injection de formules.",
 				"Lecture des fichiers PDF dans un environnement isolé sans accès réseau ni fichiers hôtes (Bubblewrap / bwrap, prlimit, pdftotext).",
 				"Interface locale sur 127.0.0.1 (Starlette) : lien d’ouverture à usage unique, cookies protégés (HttpOnly/SameSite=Strict), jeton CSRF en RAM, verrouillage instantané et CSP stricte.",
-				"Sauvegarde portable chiffrée (.tar.gz + manifeste SHA-256) vérifiable en mémoire sans extraction sur disque et restaurable atomiquement via la commande CLI restore-backup.",
+				"Sauvegarde portable chiffrée (.tar.gz + manifeste SHA-256) vérifiable en mémoire sans extraction sur disque, export web en streaming et restauration atomique via restore-backup.",
+				"Release v0.3.0 publiée sur GitHub (wheel, sdist, CHECKSUMS.sha256) avec commandes CLI edit-doc, delete-doc et stats.",
 			],
 			en: [
 				"AES-256-GCM encryption, Argon2id KDF and HKDF-SHA256 domain-separated subkeys (k_db, k_blob, k_id, k_audit).",
@@ -34,7 +35,8 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 				"Tamper-evident audit.jsonl log (HMAC-SHA256 chained), exact integer Money cents backed by Decimal, RFC 5545 .ics deadline export and formula-safe CSV ledger export.",
 				"Untrusted PDF text extraction isolated without network or host filesystem access (Bubblewrap / bwrap, prlimit, pdftotext).",
 				"Hardened local 127.0.0.1 Starlette UI: one-time launch URL, HttpOnly/SameSite=Strict cookies, RAM CSRF token, one-click session lock and strict CSP.",
-				"Portable encrypted .tar.gz backup with SHA-256 manifest verified in memory without disk extraction and atomically restored via the restore-backup CLI command.",
+				"Portable encrypted .tar.gz backup with SHA-256 manifest verified in memory without disk extraction, streaming web export and atomic restore via restore-backup.",
+				"v0.3.0 published on GitHub Releases (wheel, sdist, CHECKSUMS.sha256) with edit-doc, delete-doc and stats CLI commands.",
 			],
 		},
 		architectureBullets: {
@@ -69,6 +71,34 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 				"Verifying encrypted backup archives in memory avoids leaving sensitive temporary files behind on failure.",
 			],
 		},
+		media: [
+			{
+				src: "/project-images/vaultdesk-dashboard.webp",
+				alt: {
+					fr: "Tableau de bord local VaultDesk affichant la recherche FTS5, les documents chiffrés, les échéances liées et le panneau d’édition des métadonnées sur données fictives.",
+					en: "VaultDesk local dashboard showing FTS5 search, encrypted documents, linked deadlines and the metadata editor using synthetic demo data.",
+				},
+				caption: {
+					fr: "VaultDesk v0.3.0 · Coffre chiffré local (données de démonstration fictives).",
+					en: "VaultDesk v0.3.0 · Local encrypted vault (synthetic demo data).",
+				},
+				width: 1440,
+				height: 900,
+			},
+			{
+				src: "/project-images/vaultdesk-ledger.webp",
+				alt: {
+					fr: "Journal financier VaultDesk affichant la répartition par catégorie en centimes exacts (EUR), le formulaire d’écriture et l’historique fictif.",
+					en: "VaultDesk financial ledger displaying exact-cent category breakdown (EUR), entry form and synthetic transaction history.",
+				},
+				caption: {
+					fr: "VaultDesk v0.3.0 · Journal financier en centimes exacts (données de démonstration fictives).",
+					en: "VaultDesk v0.3.0 · Exact-cent financial ledger (synthetic demo data).",
+				},
+				width: 1440,
+				height: 1134,
+			},
+		],
 	},
 	{
 		slug: "snapvault",
@@ -93,14 +123,16 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 				"Découpage intelligent par contenu (Gear CDC, 64 à 512 Kio) et compression zlib pour éviter les doublons entre sauvegardes.",
 				"Écritures atomiques résistantes aux coupures de courant (tempfile, fsync, permissions 0600 et os.replace).",
 				"Détection des fichiers corrompus (bitrot) par contrôle SHA-256 (commande verify) et diagnostic complet (doctor).",
-				"Conservation sur plusieurs périodes (rétention GFS), restauration sécurisée, récupération d’un fichier isolé (commande CLI restore-file), filtrage .snapvaultignore, CLI et interface web locale.",
+				"Conservation sur plusieurs périodes (rétention GFS), restauration sécurisée, récupération d’un fichier isolé (restore-file), comparaison d’instantanés (diff CLI/API/UI) et filtrage .snapvaultignore.",
+				"Release v0.3.0 publiée sur GitHub (wheel, sdist, CHECKSUMS.sha256) avec suite de tests de charge et benchmarks Gear CDC reproductibles.",
 			],
 			en: [
 				"Python 3.12+ standard library only: zero third-party packages required to back up or restore.",
 				"Bounded content-defined chunking (64-bit Gear CDC, 64–512 KiB) with zlib compression to deduplicate across snapshots.",
 				"Atomic crash-safe object writes (tempfile, fsync, 0600 permissions and os.replace).",
 				"Silent corruption (anti-bitrot) verify scrub against SHA-256 manifests plus repository doctor diagnostics.",
-				"Multi-period retention pruning (GFS), safe path-validated restore, single-file recovery (restore-file CLI command), .snapvaultignore filtering, CLI and local Web Dashboard.",
+				"Multi-period retention pruning (GFS), safe path-validated restore, single-file recovery (restore-file), snapshot diff (CLI/API/Web UI) and .snapvaultignore filtering.",
+				"v0.3.0 published on GitHub Releases (wheel, sdist, CHECKSUMS.sha256) with concurrency stress tests and reproducible Gear CDC benchmarks.",
 			],
 		},
 		architectureBullets: {
@@ -133,6 +165,34 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 				"Temporary files with fsync and os.replace are essential to prevent half-written chunks after a crash.",
 			],
 		},
+		media: [
+			{
+				src: "/project-images/snapvault-dashboard.webp",
+				alt: {
+					fr: "Tableau de bord web local SnapVault affichant les métriques de déduplication CAS, l’état anti-bitrot, le formulaire de sauvegarde et l’explorateur de fichiers d’un instantané de démonstration.",
+					en: "SnapVault local web dashboard showing CAS deduplication metrics, anti-bitrot scrub status, backup form and snapshot file explorer on demo data.",
+				},
+				caption: {
+					fr: "SnapVault v0.3.0 · Tableau de bord CAS et explorateur d’instantanés (données de démonstration).",
+					en: "SnapVault v0.3.0 · CAS dashboard and snapshot explorer (demo data).",
+				},
+				width: 1440,
+				height: 900,
+			},
+			{
+				src: "/project-images/snapvault-diff.webp",
+				alt: {
+					fr: "Vue Diff Viewer de SnapVault comparant deux instantanés avec taux de réutilisation des blocs Gear CDC et détail des fichiers ajoutés, modifiés ou supprimés.",
+					en: "SnapVault Diff Viewer comparing two snapshots with Gear CDC chunk reuse ratio and per-file added, modified or removed deltas.",
+				},
+				caption: {
+					fr: "SnapVault v0.3.0 · Comparateur d’instantanés et réutilisation des chunks (données de démonstration).",
+					en: "SnapVault v0.3.0 · Snapshot diff viewer and chunk reuse stats (demo data).",
+				},
+				width: 1440,
+				height: 924,
+			},
+		],
 	},
 	{
 		slug: "copy-glitch",
@@ -203,14 +263,14 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 				"Capture de l’écran par Desktop Duplication, sans injection dans le jeu.",
 				"Bibliothèque avec lecture LibVLC, dossiers, favoris, tags et découpe.",
 				"Détection OCR du killfeed pour les clips automatiques, selon le pseudo et le focus du jeu.",
-				"Open source (MIT), installateur Inno Setup et workflow de publication Windows sur GitHub.",
+				"Release v1.2.0 publiée sur GitHub (MIT, Karu-Setup-1.2.0.exe + empreinte SHA-256) : NAudio 2.4.0, MainWindow modularisé en 5 classes partielles et couverture Cobertura en CI.",
 			],
 			en: [
 				"Circular replay buffer, saved with F9 or a configurable hotkey.",
 				"Desktop Duplication screen capture without injecting into the game.",
 				"Library with LibVLC playback, folders, favorites, tags and trimming.",
 				"OCR killfeed detection for automatic clips, based on player name and game focus.",
-				"Open source (MIT), Inno Setup installer and Windows release workflow on GitHub.",
+				"v1.2.0 published on GitHub Releases (MIT, Karu-Setup-1.2.0.exe + SHA-256 checksum): NAudio 2.4.0, MainWindow split into 5 partial classes and Cobertura coverage in CI.",
 			],
 		},
 		architectureBullets: {
@@ -361,14 +421,14 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 				"Filtrage sur deux zones géographiques, filtre anti-ESN et score explicable (XAI) détaillant critère par critère pourquoi une offre est prioritaire.",
 				"Recherche rapide dans les offres, notes et candidatures grâce à SQLite WAL + FTS5 et connecteurs légaux (France Travail v2, La Bonne Boîte v2, SIRENE).",
 				"Coffre CV PDF (0600), compilation locale de lettres A4 en PDF via Typst (polices SIL OFL 1.1 documentées), extension navigateur Co-pilot MV3 et serveur MCP stdio (career-copilot-mcp).",
-				"Interface web locale React 19 / FastAPI (127.0.0.1:8765), version 6.1.0 préparée et démonstration statique sur GitHub Pages avec profil fictif sans inscription.",
+				"Interface web locale React 19 / FastAPI (127.0.0.1:8765), release v6.1.0 publiée sur PyPI et GitHub (extensions Chrome/Firefox ZIP, SHA256SUMS.txt, SIL OFL 1.1) et démonstration statique sans inscription.",
 			],
 			en: [
 				"100% local execution with zero personal-data (PII) egress (AGPL-3.0), hardened Docker image (non-root, read-only, cap_drop ALL) and PyPI / uvx install.",
 				"Dual-zone geographic filtering, staffing-agency filter and explainable (XAI) scoring showing criterion by criterion why an offer ranks high.",
 				"Fast SQLite WAL + FTS5 full-text lookup across offers, notes and applications backed by legal connectors (France Travail v2, La Bonne Boîte v2, SIRENE).",
 				"Local 0600 PDF CV vault, Typst A4 cover-letter compilation (SIL OFL 1.1 fonts compliance), MV3 Co-pilot browser extension and local MCP stdio server (career-copilot-mcp).",
-				"Local React 19 / FastAPI UI (127.0.0.1:8765), 6.1.0 release prepared, paired with a static GitHub Pages sandbox (Alex Martin demo profile, zero registration).",
+				"Local React 19 / FastAPI UI (127.0.0.1:8765), v6.1.0 published on PyPI and GitHub Releases (Chrome/Firefox ZIPs, SHA256SUMS.txt, SIL OFL 1.1), paired with a static GitHub Pages sandbox (zero registration).",
 			],
 		},
 		architectureBullets: {
