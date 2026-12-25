@@ -561,12 +561,12 @@ export const PROJECTS: Project[] = [
 			fr: [
 				"Injection one-shot au logon / déverrouillage (~200 ms), aucun service résident en arrière-plan.",
 				"Cible uniquement le fond et la bordure de la barre (BackgroundFill / BackgroundStroke) sur Windows 11 22H2–25H2.",
-				"Open source (MIT), vérification par sommes SHA-256, sans télémétrie ni accès réseau.",
+				"Release v1.4.2 publiée sur GitHub (MIT, archive win-x64, sommes SHA-256 et attestation de provenance build), sans télémétrie ni accès réseau.",
 			],
 			en: [
 				"One-shot injection at logon / unlock (~200 ms), with no resident background service.",
 				"Targets only the taskbar background and stroke (BackgroundFill / BackgroundStroke) on Windows 11 22H2–25H2.",
-				"Open source (MIT), SHA-256 binary checksums, no telemetry and no network access.",
+				"v1.4.2 published on GitHub Releases (MIT, win-x64 archive, SHA-256 checksums and build provenance attestation), with no telemetry or network access.",
 			],
 		},
 		architectureBullets: {
@@ -628,13 +628,13 @@ export const PROJECTS: Project[] = [
 				"Serveur autoritaire (~60 TPS) : l’état de partie n’est pas décidé par le client.",
 				"Hub LAN : écran principal et manettes mobiles.",
 				"CORS, origines Socket.io, rate limiting, validation des entrées et 0 vulnérabilité en production (npm audit --omit=dev).",
-				"Release v1.0.0 publiée sur GitHub (MIT + NOTICE.md, archive dist + CHECKSUMS.sha256) : −1 328 fichiers Kenney dupliqués purgés et assets WebP (−95,5 %).",
+				"Release v1.0.1 publiée sur GitHub (MIT + NOTICE.md, archive dist + CHECKSUMS.sha256) : −1 328 fichiers Kenney dupliqués purgés et assets WebP (−95,5 %).",
 			],
 			en: [
 				"Authoritative server (~60 TPS): game state is not decided by the client.",
 				"LAN hub: main display and mobile controllers.",
 				"CORS, Socket.io origins, rate limiting, input validation and 0 production vulnerabilities (npm audit --omit=dev).",
-				"v1.0.0 published on GitHub Releases (MIT + NOTICE.md, dist tarball + CHECKSUMS.sha256): 1,328 duplicate Kenney files removed and WebP assets (−95.5%).",
+				"v1.0.1 published on GitHub Releases (MIT + NOTICE.md, dist tarball + CHECKSUMS.sha256): 1,328 duplicate Kenney files removed and WebP assets (−95.5%).",
 			],
 		},
 		architectureBullets: {
