@@ -105,6 +105,10 @@ for (const path of [
   "/project-images/taskbar-clear.png",
   "/project-images/career-copilot-dashboard.png",
   "/project-images/soulclimb-hell.webp",
+  "/project-images/snapvault-dashboard.webp",
+  "/project-images/snapvault-diff.webp",
+  "/project-images/vaultdesk-dashboard.webp",
+  "/project-images/vaultdesk-ledger.webp",
 ]) {
   assert.equal((await get(path)).status, 200, path);
 }
