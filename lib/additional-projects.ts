@@ -5,8 +5,8 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 		slug: "vaultdesk",
 		title: { fr: "VaultDesk", en: "VaultDesk" },
 		description: {
-			fr: "Coffre-fort personnel pour classer ses factures, suivre ses dépenses et ses échéances directement sur son ordinateur, sans service en ligne ni programme permanent en arrière-plan. Les données restent chiffrées sur le disque (AES-256-GCM, Argon2id) et ne sont manipulées qu’en mémoire vive pendant la session.",
-			en: "Personal vault to organize invoices, track budgets and monitor deadlines directly on your computer, with no cloud service or background daemon. Data stays encrypted on disk (AES-256-GCM, Argon2id) and is only decrypted in memory while the session is open.",
+			fr: "Coffre-fort personnel open source (MIT) pour classer ses factures, suivre ses dépenses multi-devises et ses échéances (.ics) directement sur son ordinateur, sans service en ligne ni programme permanent en arrière-plan. Les données restent chiffrées sur le disque (AES-256-GCM, Argon2id) et ne sont manipulées qu’en mémoire vive pendant la session.",
+			en: "Open-source (MIT) personal vault to organize invoices, track multi-currency expenses and export deadlines (.ics) directly on your computer, with no cloud service or background daemon. Data stays encrypted on disk (AES-256-GCM, Argon2id) and is only decrypted in memory while the session is open.",
 		},
 		techStack: [
 			"Python 3.14+",
@@ -16,22 +16,25 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 			"Bubblewrap",
 			"Starlette",
 		],
+		links: {
+			repo: "https://github.com/ilian21012005-bit/vaultdesk",
+		},
 		highlights: {
 			fr: [
 				"Chiffrement AES-256-GCM, dérivation Argon2id et sous-clés HKDF-SHA256 séparées par domaine (k_db, k_blob, k_id, k_audit).",
 				"Base de recherche SQLite FTS5 maintenue uniquement en mémoire vive (deserialize/serialize) : aucune donnée en clair écrite sur disque.",
-				"Journal d’audit audit.jsonl protégé contre la modification (chaînage HMAC-SHA256) et montants financiers exacts en centimes entiers (Decimal).",
+				"Journal d’audit audit.jsonl protégé contre la modification (chaînage HMAC-SHA256), montants financiers exacts en centimes entiers (Decimal) et export calendrier .ics (RFC 5545) / CSV protégé contre l’injection de formules.",
 				"Lecture des fichiers PDF dans un environnement isolé sans accès réseau ni fichiers hôtes (Bubblewrap / bwrap, prlimit, pdftotext).",
-				"Interface locale sur 127.0.0.1 (Starlette) : lien d’ouverture à usage unique, cookies protégés (HttpOnly/SameSite=Strict), jeton CSRF en RAM et CSP stricte.",
-				"Sauvegarde portable chiffrée (.tar.gz) vérifiable en mémoire sans extraction sur disque.",
+				"Interface locale sur 127.0.0.1 (Starlette) : lien d’ouverture à usage unique, cookies protégés (HttpOnly/SameSite=Strict), jeton CSRF en RAM, verrouillage instantané et CSP stricte.",
+				"Sauvegarde portable chiffrée (.tar.gz + manifeste SHA-256) vérifiable en mémoire sans extraction sur disque et restaurable atomiquement via la commande CLI restore-backup.",
 			],
 			en: [
 				"AES-256-GCM encryption, Argon2id KDF and HKDF-SHA256 domain-separated subkeys (k_db, k_blob, k_id, k_audit).",
 				"RAM-only SQLite FTS5 search index via deserialize/serialize: no plaintext database pages ever touch disk.",
-				"Tamper-evident audit.jsonl log (HMAC-SHA256 chained) and exact integer Money cents backed by Decimal.",
+				"Tamper-evident audit.jsonl log (HMAC-SHA256 chained), exact integer Money cents backed by Decimal, RFC 5545 .ics deadline export and formula-safe CSV ledger export.",
 				"Untrusted PDF text extraction isolated without network or host filesystem access (Bubblewrap / bwrap, prlimit, pdftotext).",
-				"Hardened local 127.0.0.1 Starlette UI: one-time launch URL, HttpOnly/SameSite=Strict cookies, RAM CSRF token and strict CSP.",
-				"Portable encrypted .tar.gz backup verified in memory without disk extraction.",
+				"Hardened local 127.0.0.1 Starlette UI: one-time launch URL, HttpOnly/SameSite=Strict cookies, RAM CSRF token, one-click session lock and strict CSP.",
+				"Portable encrypted .tar.gz backup with SHA-256 manifest verified in memory without disk extraction and atomically restored via the restore-backup CLI command.",
 			],
 		},
 		architectureBullets: {
@@ -71,8 +74,8 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 		slug: "snapvault",
 		title: { fr: "SnapVault", en: "SnapVault" },
 		description: {
-			fr: "Outil de sauvegarde local conçu pour conserver l’historique de ses fichiers sans stocker deux fois les mêmes données et vérifier automatiquement qu’aucun fichier ne s’est dégradé avec le temps. Écrit en Python 3.12+ avec la seule bibliothèque standard, sans dépendance externe ni programme en arrière-plan.",
-			en: "Local backup tool built to keep file history without storing duplicate data and automatically detect silent file corruption over time. Written in Python 3.12+ using only the standard library, with zero external dependencies or background daemons.",
+			fr: "Outil de sauvegarde local open source (MIT) conçu pour conserver l’historique de ses fichiers sans stocker deux fois les mêmes données et vérifier automatiquement qu’aucun fichier ne s’est dégradé avec le temps. Écrit en Python 3.12+ avec la seule bibliothèque standard, sans dépendance externe ni programme en arrière-plan.",
+			en: "Open-source (MIT) local backup engine built to keep file history without storing duplicate data and automatically detect silent file corruption over time. Written in Python 3.12+ using only the standard library, with zero external dependencies or background daemons.",
 		},
 		techStack: [
 			"Python 3.12+ (stdlib)",
@@ -81,20 +84,23 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 			"zlib",
 			"CLI & Web UI",
 		],
+		links: {
+			repo: "https://github.com/ilian21012005-bit/snapvault",
+		},
 		highlights: {
 			fr: [
 				"Bibliothèque standard Python 3.12+ uniquement : aucune installation tierce requise pour sauvegarder ou restaurer.",
 				"Découpage intelligent par contenu (Gear CDC, 64 à 512 Kio) et compression zlib pour éviter les doublons entre sauvegardes.",
 				"Écritures atomiques résistantes aux coupures de courant (tempfile, fsync, permissions 0600 et os.replace).",
 				"Détection des fichiers corrompus (bitrot) par contrôle SHA-256 (commande verify) et diagnostic complet (doctor).",
-				"Conservation sur plusieurs périodes (rétention GFS), restauration sécurisée, récupération d’un fichier isolé, filtrage .snapvaultignore, CLI et interface web locale.",
+				"Conservation sur plusieurs périodes (rétention GFS), restauration sécurisée, récupération d’un fichier isolé (commande CLI restore-file), filtrage .snapvaultignore, CLI et interface web locale.",
 			],
 			en: [
 				"Python 3.12+ standard library only: zero third-party packages required to back up or restore.",
 				"Bounded content-defined chunking (64-bit Gear CDC, 64–512 KiB) with zlib compression to deduplicate across snapshots.",
 				"Atomic crash-safe object writes (tempfile, fsync, 0600 permissions and os.replace).",
 				"Silent corruption (anti-bitrot) verify scrub against SHA-256 manifests plus repository doctor diagnostics.",
-				"Multi-period retention pruning (GFS), safe path-validated restore, single-file recovery, .snapvaultignore filtering, CLI and local Web Dashboard.",
+				"Multi-period retention pruning (GFS), safe path-validated restore, single-file recovery (restore-file CLI command), .snapvaultignore filtering, CLI and local Web Dashboard.",
 			],
 		},
 		architectureBullets: {
@@ -186,8 +192,8 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 		slug: "karu",
 		title: { fr: "Karu", en: "Karu" },
 		description: {
-			fr: "Application Windows de replay : capture des dernières minutes de jeu, encodage NVIDIA NVENC et sauvegarde au raccourci. Une bibliothèque locale permet de lire, classer et découper les clips.",
-			en: "Windows replay app: capture the last minutes of gameplay, encode with NVIDIA NVENC and save with a hotkey. A local library lets you play, organize and trim clips.",
+			fr: "Application Windows de replay open source (MIT) : capture des dernières minutes de jeu, encodage NVIDIA NVENC et sauvegarde au raccourci. Une bibliothèque locale permet de lire, classer et découper les clips.",
+			en: "Open-source (MIT) Windows replay app: capture the last minutes of gameplay, encode with NVIDIA NVENC and save with a hotkey. A local library lets you play, organize and trim clips.",
 		},
 		techStack: ["C#", ".NET", "NVENC", "FFmpeg", "LibVLC"],
 		links: { repo: "https://github.com/ilian21012005-bit/karu" },
@@ -197,14 +203,14 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 				"Capture de l’écran par Desktop Duplication, sans injection dans le jeu.",
 				"Bibliothèque avec lecture LibVLC, dossiers, favoris, tags et découpe.",
 				"Détection OCR du killfeed pour les clips automatiques, selon le pseudo et le focus du jeu.",
-				"Installateur Inno Setup et workflow de publication Windows sur GitHub.",
+				"Open source (MIT), installateur Inno Setup et workflow de publication Windows sur GitHub.",
 			],
 			en: [
 				"Circular replay buffer, saved with F9 or a configurable hotkey.",
 				"Desktop Duplication screen capture without injecting into the game.",
 				"Library with LibVLC playback, folders, favorites, tags and trimming.",
 				"OCR killfeed detection for automatic clips, based on player name and game focus.",
-				"Inno Setup installer and Windows release workflow on GitHub.",
+				"Open source (MIT), Inno Setup installer and Windows release workflow on GitHub.",
 			],
 		},
 		architectureBullets: {
@@ -241,7 +247,7 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 		},
 		media: [
 			{
-				src: "/project-images/karu-app.png",
+				src: "/project-images/karu-app.webp",
 				alt: {
 					fr: "Interface Windows de l’application Karu affichant la bibliothèque locale de clips et les contrôles de capture.",
 					en: "Windows interface of the Karu application showing the local clip library and capture controls.",
@@ -333,15 +339,16 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 			en: "Career Copilot FR",
 		},
 		description: {
-			fr: "Application ouverte (AGPL-3.0) pour centraliser ses recherches de stage, d’alternance ou de job étudiant directement sur son PC, sans envoyer de données personnelles à un serveur externe. Elle classe les offres selon des critères transparents, génère des dossiers CV/lettre et propose une démo en ligne sans inscription.",
-			en: "Open-source (AGPL-3.0) desktop web app to manage internship, apprenticeship and student job searches locally, without sending personal data to external servers. It ranks offers with transparent criteria, generates CV and cover letter kits and offers a no-signup online demo.",
+			fr: "Application ouverte (AGPL-3.0) pour centraliser ses recherches de stage, d’alternance ou de job étudiant directement sur son PC, sans envoyer de données personnelles à un serveur externe. Elle classe les offres selon des critères transparents, compile des dossiers PDF A4 (Typst), embarque un conteneur Docker durci et propose une démo en ligne sans inscription.",
+			en: "Open-source (AGPL-3.0) desktop web app to manage internship, apprenticeship and student job searches locally, without sending personal data to external servers. It ranks offers with transparent criteria, builds Typst A4 PDF application kits, ships a hardened Docker setup and offers a no-signup online demo.",
 		},
 		techStack: [
 			"Python 3.12+",
 			"FastAPI",
+			"React 19",
 			"SQLite WAL / FTS5",
-			"SIRENE",
-			"PDF / DOCX",
+			"Typst PDF",
+			"Docker",
 			"AGPL-3.0",
 		],
 		links: {
@@ -350,28 +357,28 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 		},
 		highlights: {
 			fr: [
-				"Fonctionnement 100 % local sur l’ordinateur : aucun pistage ni envoi de données personnelles à des serveurs tiers (AGPL-3.0).",
-				"Filtrage sur deux zones géographiques et score explicable (XAI) détaillant critère par critère pourquoi une offre est prioritaire.",
-				"Recherche rapide dans les offres, notes et candidatures grâce à SQLite WAL + FTS5.",
-				"Génération automatique de dossiers CV et lettres de motivation en PDF/DOCX, et repérage de PME locales via le répertoire SIRENE.",
-				"Interface web locale (FastAPI sur 127.0.0.1:8765) et démonstration en ligne sur GitHub Pages avec profil fictif sans inscription.",
+				"Fonctionnement 100 % local sans envoi de données personnelles à des serveurs tiers (AGPL-3.0), avec image Docker durcie (non-root, read-only, cap_drop ALL) et installation PyPI / uvx.",
+				"Filtrage sur deux zones géographiques, filtre anti-ESN et score explicable (XAI) détaillant critère par critère pourquoi une offre est prioritaire.",
+				"Recherche rapide dans les offres, notes et candidatures grâce à SQLite WAL + FTS5 et connecteurs légaux (France Travail v2, La Bonne Boîte v2, SIRENE).",
+				"Coffre CV PDF (0600), compilation locale de lettres A4 en PDF via Typst (polices SIL OFL 1.1 documentées), extension navigateur Co-pilot MV3 et serveur MCP stdio (career-copilot-mcp).",
+				"Interface web locale React 19 / FastAPI (127.0.0.1:8765), version 6.1.0 préparée et démonstration statique sur GitHub Pages avec profil fictif sans inscription.",
 			],
 			en: [
-				"100% local execution with zero telemetry or personal-data (PII) egress, published under AGPL-3.0.",
-				"Dual-zone geographic filtering and explainable (XAI) scoring showing criterion by criterion why an offer ranks high.",
-				"Fast SQLite WAL + FTS5 full-text lookup across offers, notes and applications.",
-				"Automated PDF/DOCX CV and cover-letter kits plus local SME prospecting backed by the French SIRENE registry.",
-				"Local FastAPI UI (127.0.0.1:8765) paired with a static GitHub Pages sandbox (Alex Martin demo profile, zero registration).",
+				"100% local execution with zero personal-data (PII) egress (AGPL-3.0), hardened Docker image (non-root, read-only, cap_drop ALL) and PyPI / uvx install.",
+				"Dual-zone geographic filtering, staffing-agency filter and explainable (XAI) scoring showing criterion by criterion why an offer ranks high.",
+				"Fast SQLite WAL + FTS5 full-text lookup across offers, notes and applications backed by legal connectors (France Travail v2, La Bonne Boîte v2, SIRENE).",
+				"Local 0600 PDF CV vault, Typst A4 cover-letter compilation (SIL OFL 1.1 fonts compliance), MV3 Co-pilot browser extension and local MCP stdio server (career-copilot-mcp).",
+				"Local React 19 / FastAPI UI (127.0.0.1:8765), 6.1.0 release prepared, paired with a static GitHub Pages sandbox (Alex Martin demo profile, zero registration).",
 			],
 		},
 		architectureBullets: {
 			fr: [
-				"Collecte et normalisation → filtrage bizone + score XAI → SQLite WAL/FTS5 → dossiers PDF/DOCX et prospection SIRENE.",
-				"Séparation nette entre le moteur Python local et la vitrine de démonstration statique sans backend.",
+				"Collecte légale et normalisation → filtrage bizone + score XAI → SQLite WAL/FTS5 → dossiers PDF A4 (Typst) et prospection PME SIRENE.",
+				"Séparation nette entre le moteur FastAPI + React 19 local (ou Docker durci) et la vitrine de démonstration statique sans backend.",
 			],
 			en: [
-				"Ingestion & normalization → dual-zone filtering + XAI scoring → SQLite WAL/FTS5 → PDF/DOCX kits and SIRENE prospecting.",
-				"Clean split between the local Python FastAPI engine and the static backend-free sandbox demo.",
+				"Legal ingestion & normalization → dual-zone filtering + XAI scoring → SQLite WAL/FTS5 → Typst A4 PDF kits and SIRENE SME prospecting.",
+				"Clean split between the local FastAPI + React 19 engine (or hardened Docker container) and the static backend-free sandbox demo.",
 			],
 		},
 		roleBullets: {
@@ -443,8 +450,8 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 			en: "I&K — local prospecting & template showcase",
 		},
 		description: {
-			fr: "Projet combinant un outil local de suivi pour démarcher des commerces sans site web et une galerie publique de 8 exemples de sites vitrines rapides et accessibles (artisans, restaurants, boutiques), hébergée sur Cloudflare Pages.",
-			en: "Project combining a local tracking tool to reach out to local shops without a website and a public gallery of 8 fast, accessible sample websites (trades, restaurants, local stores), hosted on Cloudflare Pages.",
+			fr: "Projet combinant un outil local de suivi pour démarcher des commerces sans site web (dépôt historique privé sites-commerces archivé) et une galerie publique de 8 exemples de sites vitrines rapides et accessibles (artisans, restaurants, boutiques), hébergée sur Cloudflare Pages et désormais maintenue dans un dépôt privé dédié (demo-ik).",
+			en: "Project combining a local tracking tool to reach out to local shops without a website (historical private sites-commerces repository archived) and a public gallery of 8 fast, accessible sample websites (trades, restaurants, local stores), hosted on Cloudflare Pages and now maintained in a dedicated private repository (demo-ik).",
 		},
 		techStack: [
 			"Python",
@@ -458,26 +465,26 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 		},
 		highlights: {
 			fr: [
-				"Pipeline local Python + SQLite WAL conservant la source de chaque piste, le statut de contact et les demandes d’arrêt.",
-				"Vitrine statique Astro 7 + Tailwind CSS hébergée sur Cloudflare Pages (ik-demos.pages.dev).",
+				"Pipeline local Python + SQLite WAL (dépôt historique sites-commerces archivé) conservant la source de chaque piste, le statut de contact et les demandes d’arrêt.",
+				"Vitrine statique Astro 7 + Tailwind CSS hébergée sur Cloudflare Pages (ik-demos.pages.dev), maintenue activement dans un dépôt privé dédié (demo-ik).",
 				"8 modèles en marque blanche conformes WCAG 2.2 AA pour commerces et services locaux.",
 				"Cadence d’envoi limitée, mode de simulation et séparation entre prospection locale et démo publique.",
 			],
 			en: [
-				"Local Python + SQLite WAL pipeline tracking lead provenance, contact state and opt-out requests.",
-				"Static Astro 7 + Tailwind CSS showcase deployed on Cloudflare Pages (ik-demos.pages.dev).",
+				"Local Python + SQLite WAL pipeline (historical sites-commerces repository archived) tracking lead provenance, contact state and opt-out requests.",
+				"Static Astro 7 + Tailwind CSS showcase deployed on Cloudflare Pages (ik-demos.pages.dev), actively maintained in a dedicated private repository (demo-ik).",
 				"8 WCAG 2.2 AA accessible white-label templates tailored to local businesses and trades.",
 				"Rate-limited outreach, dry-run mode and strict separation between local prospecting and the public showcase.",
 			],
 		},
 		architectureBullets: {
 			fr: [
-				"Pipeline local : collecte → qualification → SQLite WAL → préparation des relances et rapports.",
-				"Vitrine publique : génération statique Astro 7 sans base distante ni suivi intrusif sur Cloudflare Pages.",
+				"Pipeline local (sites-commerces, archivé) : collecte → qualification → SQLite WAL → préparation des relances et rapports.",
+				"Vitrine publique (demo-ik, dépôt privé actif) : génération statique Astro 7 sans base distante ni suivi intrusif sur Cloudflare Pages.",
 			],
 			en: [
-				"Local pipeline: discovery → qualification → SQLite WAL → outreach queue and reporting.",
-				"Public showcase: static Astro 7 build on Cloudflare Pages with zero remote database.",
+				"Local pipeline (sites-commerces, archived): discovery → qualification → SQLite WAL → outreach queue and reporting.",
+				"Public showcase (demo-ik, active private repository): static Astro 7 build on Cloudflare Pages with zero remote database.",
 			],
 		},
 		roleBullets: {

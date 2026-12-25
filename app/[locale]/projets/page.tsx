@@ -179,6 +179,7 @@ export default async function ProjetsPage({
 										<Link
 											href={`/projets/${project.slug}`}
 											className="bento-arrow"
+											aria-label={`${project.title} — ${en ? "View dossier" : "Voir la fiche"}`}
 										>
 											{en ? "Dossier" : "Fiche"}
 											<ArrowUpRight size={13} aria-hidden="true" />

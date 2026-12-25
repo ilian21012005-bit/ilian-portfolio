@@ -9,8 +9,8 @@ const CV_PATH_EN = "/CV-Ilian-Internship-SOC-Network.pdf";
 export const CONTACT = {
 	name: env("NEXT_PUBLIC_CONTACT_NAME", "Ilian El Bouazzaoui Prieur"),
 	email: env("NEXT_PUBLIC_CONTACT_EMAIL", "ilian.elbp@gmail.com"),
-	phone: env("NEXT_PUBLIC_CONTACT_PHONE", "06 79 24 34 37"),
-	location: env("NEXT_PUBLIC_CONTACT_LOCATION", "91140 Villebon-sur-Yvette"),
+	phone: env("NEXT_PUBLIC_CONTACT_PHONE", ""),
+	location: env("NEXT_PUBLIC_CONTACT_LOCATION", "Île-de-France, France"),
 	linkedinUrl: env(
 		"NEXT_PUBLIC_CONTACT_LINKEDIN_URL",
 		"https://www.linkedin.com/in/ilian-ebp",

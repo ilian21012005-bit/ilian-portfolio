@@ -244,26 +244,42 @@ describe("contact-guard property tests", () => {
 		);
 	});
 
-	it("getClientIp respects priority order and caps length at 64", () => {
+	it("getClientIp gates x-vercel-forwarded-for on VERCEL=1, prefers rightmost XFF, and caps at 64", () => {
 		fc.assert(
 			fc.property(
 				fc.option(safeNonEmptyString(80), { nil: undefined }),
 				fc.option(safeNonEmptyString(80), { nil: undefined }),
 				fc.option(safeNonEmptyString(80), { nil: undefined }),
-				(vercel, realIp, forwarded) => {
+				fc.boolean(),
+				(vercel, realIp, forwarded, onVercel) => {
 					const headers = new Headers();
 					if (vercel) headers.set("x-vercel-forwarded-for", `${vercel}, 10.0.0.1`);
 					if (realIp) headers.set("x-real-ip", realIp);
-					if (forwarded) headers.set("x-forwarded-for", `${forwarded}, 10.0.0.2`);
+					if (forwarded) headers.set("x-forwarded-for", `198.51.100.9, ${forwarded}`);
 					const req = new Request("https://example.test/api/contact", { headers });
-					const ip = getClientIp(req);
+					const ip = getClientIp(req, onVercel);
 					assert.ok(ip.length >= 1 && ip.length <= 64);
-					if (!vercel && !realIp && !forwarded) {
+					if (onVercel && vercel) {
+						assert.equal(ip, vercel.slice(0, 64));
+					} else if (realIp) {
+						assert.equal(ip, realIp.slice(0, 64));
+					} else if (forwarded) {
+						assert.equal(ip, forwarded.slice(0, 64));
+					} else {
 						assert.equal(ip, "unknown");
 					}
 				},
 			),
 		);
+
+		const spoofed = new Request("https://example.test/api/contact", {
+			headers: {
+				"x-vercel-forwarded-for": "203.0.113.99",
+				"x-forwarded-for": "1.2.3.4, 198.51.100.77",
+			},
+		});
+		assert.equal(getClientIp(spoofed, false), "198.51.100.77");
+		assert.equal(getClientIp(spoofed, true), "203.0.113.99");
 	});
 
 	it("isAllowedOrigin accepts missing or allowlisted origins and rejects others", () => {
@@ -387,7 +403,7 @@ describe("contact-guard property tests", () => {
 		);
 	});
 
-	it("isUpstreamSuccess safely handles arbitrary JSON values", () => {
+	it("isUpstreamSuccess safely handles arbitrary JSON values and rejects ok:false or error", () => {
 		fc.assert(
 			fc.property(fc.jsonValue(), (val) => {
 				const ok = isUpstreamSuccess(val);
@@ -396,10 +412,23 @@ describe("contact-guard property tests", () => {
 				} else {
 					const rec = val as Record<string, unknown>;
 					const expected =
-						rec.success !== false && rec.success !== "false" && !rec.errors;
+						rec.success !== false &&
+						rec.success !== "false" &&
+						rec.ok !== false &&
+						rec.ok !== "false" &&
+						!rec.errors &&
+						!rec.error;
 					assert.equal(ok, expected);
 				}
 			}),
 		);
+
+		assert.equal(isUpstreamSuccess({ ok: false }), false);
+		assert.equal(isUpstreamSuccess({ ok: "false" }), false);
+		assert.equal(isUpstreamSuccess({ error: "Invalid form" }), false);
+		assert.equal(isUpstreamSuccess({ errors: [{ message: "Bad" }] }), false);
+		assert.equal(isUpstreamSuccess({ success: false }), false);
+		assert.equal(isUpstreamSuccess({ ok: true }), true);
+		assert.equal(isUpstreamSuccess({ success: "true" }), true);
 	});
 });

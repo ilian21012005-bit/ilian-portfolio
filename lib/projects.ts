@@ -414,9 +414,6 @@ export const PROJECTS: Project[] = [
 			"Netcode for GameObjects",
 			"Unity Relay",
 		],
-		links: {
-			repo: "https://git.iut-orsay.fr/ametin/projet-unity-s5",
-		},
 		highlights: {
 			fr: [
 				"Quatre royaumes enchaînés par portails et énigmes : Enfer, Puits des Chaînes, Purgatoire et Paradis.",
@@ -446,11 +443,11 @@ export const PROJECTS: Project[] = [
 		roleBullets: {
 			fr: [
 				"Contributions gameplay, réseau et outillage Editor selon les branches de l’équipe.",
-				"Travail collaboratif versionné sous GitLab IUT (Git LFS, vérifications avant push).",
+				"Travail collaboratif versionné sur GitLab IUT (Git LFS, vérifications avant push) — accès restreint (authentification IUT requise, non public).",
 			],
 			en: [
 				"Gameplay, networking and Editor tooling contributions across team branches.",
-				"Versioned team collaboration on IUT GitLab (Git LFS, pre-push checks).",
+				"Versioned team collaboration on IUT GitLab (Git LFS, pre-push checks) — restricted access (IUT login required, not public).",
 			],
 		},
 		learnedBullets: {
@@ -562,14 +559,14 @@ export const PROJECTS: Project[] = [
 		},
 		highlights: {
 			fr: [
-				"Injection minimale dans Explorer, pas de service en fond.",
-				"Cible uniquement le fond de la barre (BackgroundFill).",
-				"Open source, sans télémétrie ni réseau.",
+				"Injection one-shot au logon / déverrouillage (~200 ms), aucun service résident en arrière-plan.",
+				"Cible uniquement le fond et la bordure de la barre (BackgroundFill / BackgroundStroke) sur Windows 11 22H2–25H2.",
+				"Open source (MIT), vérification par sommes SHA-256, sans télémétrie ni accès réseau.",
 			],
 			en: [
-				"Minimal injection into Explorer, no background service.",
-				"Only the taskbar background (BackgroundFill) is targeted.",
-				"Open source, no telemetry, no network.",
+				"One-shot injection at logon / unlock (~200 ms), with no resident background service.",
+				"Targets only the taskbar background and stroke (BackgroundFill / BackgroundStroke) on Windows 11 22H2–25H2.",
+				"Open source (MIT), SHA-256 binary checksums, no telemetry and no network access.",
 			],
 		},
 		architectureBullets: {
@@ -631,11 +628,13 @@ export const PROJECTS: Project[] = [
 				"Serveur autoritaire (~60 TPS) : l’état de partie n’est pas décidé par le client.",
 				"Hub LAN : écran principal et manettes mobiles.",
 				"CORS, origines Socket.io, rate limiting, validation des entrées.",
+				"Open source (MIT), déployable avec Docker et Render.",
 			],
 			en: [
 				"Authoritative server (~60 TPS): game state is not decided by the client.",
 				"LAN hub: main display and mobile controllers.",
 				"CORS, Socket.io origins, rate limiting, input validation.",
+				"Open source (MIT), deployable with Docker and Render.",
 			],
 		},
 		architectureBullets: {
@@ -668,7 +667,7 @@ export const PROJECTS: Project[] = [
 		},
 		media: [
 			{
-				src: "/project-images/zerostrike-ingame.png",
+				src: "/project-images/zerostrike-ingame.webp",
 				alt: {
 					fr: "Écran principal Phaser 3 de ZeroStrike pendant une partie en arène.",
 					en: "ZeroStrike Phaser 3 main display during an active arena match.",
@@ -681,7 +680,7 @@ export const PROJECTS: Project[] = [
 				height: 1080,
 			},
 			{
-				src: "/project-images/zerostrike-lobby.png",
+				src: "/project-images/zerostrike-lobby.webp",
 				alt: {
 					fr: "Salon d’attente ZeroStrike affichant les joueurs connectés prêts à lancer la partie.",
 					en: "ZeroStrike lobby screen showing connected players ready to start.",
@@ -699,12 +698,11 @@ export const PROJECTS: Project[] = [
 		slug: "guess-the-like",
 		title: { fr: "Guess The Like", en: "Guess The Like" },
 		description: {
-			fr: "Jeu multijoueur en temps réel : deviner qui a liké un TikTok. Node.js, PostgreSQL, WebSocket. Déployé sur Render.",
-			en: "Real-time multiplayer game: guess who liked a TikTok. Node.js, PostgreSQL, WebSocket. Deployed on Render.",
+			fr: "Jeu multijoueur en temps réel : deviner qui a liké un TikTok. Node.js, PostgreSQL, WebSocket. Déployé sur Render (dépôt archivé, privé).",
+			en: "Real-time multiplayer game: guess who liked a TikTok. Node.js, PostgreSQL, WebSocket. Deployed on Render (archived private repository).",
 		},
 		techStack: ["Node.js", "PostgreSQL", "WebSocket", "Playwright"],
 		links: {
-			repo: "https://github.com/ilian21012005-bit/guess-the-like",
 			demo: "https://guess-the-like-eu.onrender.com/",
 		},
 		highlights: {
@@ -712,11 +710,13 @@ export const PROJECTS: Project[] = [
 				"Synchronisation d’état via WebSocket, serveur autoritaire.",
 				"Récupération des likes déclenchée uniquement au lancement de partie.",
 				"Secrets hors git, usage personnel / responsable des données.",
+				"Dépôt archivé (privé) : le code source n’est plus publié publiquement.",
 			],
 			en: [
 				"State sync over WebSocket, authoritative server.",
 				"Likes are fetched only when a game starts.",
 				"Secrets kept out of git, personal / responsible data use.",
+				"Archived (private) repository: source code is no longer publicly available.",
 			],
 		},
 		architectureBullets: {
@@ -730,8 +730,14 @@ export const PROJECTS: Project[] = [
 			],
 		},
 		roleBullets: {
-			fr: ["Conception client-serveur, flux salon / manches / score."],
-			en: ["Client-server design, lobby / rounds / scoring flow."],
+			fr: [
+				"Conception client-serveur, flux salon / manches / score.",
+				"Dépôt archivé (privé).",
+			],
+			en: [
+				"Client-server design, lobby / rounds / scoring flow.",
+				"Archived (private) repository.",
+			],
 		},
 	},
 	{
@@ -745,9 +751,6 @@ export const PROJECTS: Project[] = [
 			en: "PHP web app (MVC) and Java desktop: automatic TD/TP group building, multiple roles, CSV import, REST API.",
 		},
 		techStack: ["PHP", "Java", "MySQL", "API REST"],
-		links: {
-			repo: "https://git.iut-orsay.fr/hdasil3/s3projet",
-		},
 		highlights: {
 			fr: [
 				"Contrôle d’accès multi-rôles via API REST.",
@@ -771,8 +774,12 @@ export const PROJECTS: Project[] = [
 		roleBullets: {
 			fr: [
 				"Conception et raccordement web / desktop, cadrage des contraintes.",
+				"Dépôt hébergé sur GitLab IUT : accès restreint (authentification IUT requise, non public).",
 			],
-			en: ["Web / desktop design and wiring, constraint scoping."],
+			en: [
+				"Web / desktop design and wiring, constraint scoping.",
+				"Repository hosted on IUT GitLab: restricted access (IUT login required, not public).",
+			],
 		},
 		learnedBullets: {
 			fr: [
@@ -796,9 +803,6 @@ export const PROJECTS: Project[] = [
 			en: "Letterboxd-style app: films/series collection, lists, ratings. Java, Swing, UML, JUnit tests.",
 		},
 		techStack: ["Java", "Swing", "UML", "JUnit"],
-		links: {
-			repo: "https://git.iut-orsay.fr/lsukarn/s2-sae-dev-app-ef4",
-		},
 		highlights: {
 			fr: ["Conception OO (UML + patterns), IHM Swing, tests unitaires."],
 			en: ["OO design (UML + patterns), Swing UI, unit tests."],
@@ -814,8 +818,14 @@ export const PROJECTS: Project[] = [
 			],
 		},
 		roleBullets: {
-			fr: ["Participation à la conception UML et à l’implémentation."],
-			en: ["Work on the UML design and the implementation."],
+			fr: [
+				"Participation à la conception UML et à l’implémentation.",
+				"Dépôt hébergé sur GitLab IUT : accès restreint (authentification IUT requise, non public).",
+			],
+			en: [
+				"Work on the UML design and the implementation.",
+				"Repository hosted on IUT GitLab: restricted access (IUT login required, not public).",
+			],
 		},
 		learnedBullets: {
 			fr: [

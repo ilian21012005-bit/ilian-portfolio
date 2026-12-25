@@ -283,11 +283,7 @@ export default async function Home({
 				</div>
 
 				<article className="featured-case">
-					<Link
-						href="/projets/lab-gns3-data-tricks"
-						className="case-image"
-						tabIndex={-1}
-					>
+					<Link href="/projets/lab-gns3-data-tricks" className="case-image">
 						<Image
 							src="/project-images/lab-gns3.png"
 							alt={
@@ -338,6 +334,7 @@ export default async function Home({
 									href={`/projets/${project.slug}`}
 									className="bento-visual"
 									tabIndex={-1}
+									aria-hidden="true"
 								>
 									<ProjectDiagram slug={project.slug} locale={locale} compact />
 									<span className="bento-badge" aria-hidden="true">

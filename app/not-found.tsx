@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import {
 	IBM_Plex_Mono,
 	Instrument_Serif,
@@ -5,6 +6,13 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { NotFoundScreen } from "@/components/NotFoundScreen";
+import { SITE_URL } from "@/lib/site";
+
+export const metadata: Metadata = {
+	metadataBase: new URL(SITE_URL),
+	title: "404 — Page introuvable | Ilian",
+	robots: { index: false, follow: false },
+};
 
 const sans = Plus_Jakarta_Sans({
 	subsets: ["latin"],

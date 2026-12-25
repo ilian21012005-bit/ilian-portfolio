@@ -32,8 +32,8 @@ export const PRESENTATION: Record<string, ProjectPresentation> = {
 	vaultdesk: {
 		category: "security",
 		context: {
-			fr: "Projet personnel · Coffre local & finance",
-			en: "Personal project · Local vault & finance",
+			fr: "Projet personnel · Open source (MIT)",
+			en: "Personal project · Open source (MIT)",
 		},
 		outcome: {
 			fr: "Coffre local chiffré sans cloud ni démon : AES-256-GCM, Argon2id, sous-clés HKDF-SHA256, SQLite FTS5 en RAM et parsing PDF isolé sous Bubblewrap.",
@@ -43,8 +43,8 @@ export const PRESENTATION: Record<string, ProjectPresentation> = {
 	snapvault: {
 		category: "infrastructure",
 		context: {
-			fr: "Projet personnel · Stockage & sauvegarde",
-			en: "Personal project · Storage & backup",
+			fr: "Projet personnel · Open source (MIT)",
+			en: "Personal project · Open source (MIT)",
 		},
 		outcome: {
 			fr: "Moteur de sauvegarde dédupliqué (Gear CDC, SHA-256, écritures atomiques, contrôle anti-bitrot) écrit uniquement avec la bibliothèque standard Python 3.12+.",
@@ -139,8 +139,8 @@ export const PRESENTATION: Record<string, ProjectPresentation> = {
 	karu: {
 		category: "software",
 		context: {
-			fr: "Projet personnel · Windows",
-			en: "Personal project · Windows",
+			fr: "Projet personnel · Windows · Open source (MIT)",
+			en: "Personal project · Windows · Open source (MIT)",
 		},
 		outcome: {
 			fr: "Enregistrer les dernières minutes de jeu avec un raccourci.",
@@ -150,8 +150,8 @@ export const PRESENTATION: Record<string, ProjectPresentation> = {
 	"taskbar-clear": {
 		category: "software",
 		context: {
-			fr: "Projet personnel · Open source",
-			en: "Personal project · Open source",
+			fr: "Projet personnel · Open source (MIT)",
+			en: "Personal project · Open source (MIT)",
 		},
 		outcome: {
 			fr: "Une barre des tâches transparente, sans processus résident.",
@@ -172,8 +172,8 @@ export const PRESENTATION: Record<string, ProjectPresentation> = {
 	"zero-strike": {
 		category: "games",
 		context: {
-			fr: "Projet personnel · Multijoueur LAN",
-			en: "Personal project · LAN multiplayer",
+			fr: "Projet personnel · LAN · Open source (MIT)",
+			en: "Personal project · LAN · Open source (MIT)",
 		},
 		outcome: {
 			fr: "Le grand écran devient le terrain. Les téléphones, les manettes.",
@@ -182,7 +182,10 @@ export const PRESENTATION: Record<string, ProjectPresentation> = {
 	},
 	"guess-the-like": {
 		category: "games",
-		context: { fr: "Projet personnel · Web", en: "Personal project · Web" },
+		context: {
+			fr: "Projet personnel · Web (dépôt archivé, privé)",
+			en: "Personal project · Web (archived private repo)",
+		},
 		outcome: {
 			fr: "Un jeu de groupe synchronisé par WebSocket.",
 			en: "A group game synchronized over WebSocket.",

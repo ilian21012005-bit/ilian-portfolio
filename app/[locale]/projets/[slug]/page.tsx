@@ -10,7 +10,7 @@ import { ProjectDiagram, hasProjectDiagram } from "@/components/ProjectDiagram";
 import { Link } from "@/lib/navigation";
 import { CATEGORIES, presentationFor } from "@/lib/project-presentation";
 import { PROJECTS, getProject, loc, resolveProject } from "@/lib/projects";
-import { pageMetadata } from "@/lib/site";
+import { SITE_URL, pageMetadata } from "@/lib/site";
 
 export function generateStaticParams() {
 	return PROJECTS.map((p) => ({ slug: p.slug }));
@@ -71,9 +71,55 @@ export default async function ProjectDetail({
 		PROJECTS[
 			(PROJECTS.findIndex((item) => item.slug === slug) + 1) % PROJECTS.length
 		];
+	const pageUrl = `${SITE_URL}/${locale}/projets/${slug}`;
+	const projectJsonLd = {
+		"@context": "https://schema.org",
+		"@graph": [
+			{
+				"@type": p.links?.repo ? "SoftwareSourceCode" : "CreativeWork",
+				name: p.title,
+				description: p.description,
+				url: pageUrl,
+				inLanguage: en ? "en" : "fr",
+				keywords: p.techStack.join(", "),
+				author: { "@id": `${SITE_URL}/#person` },
+				...(p.links?.repo ? { codeRepository: p.links.repo } : {}),
+				...(p.links?.demo ? { sameAs: p.links.demo } : {}),
+			},
+			{
+				"@type": "BreadcrumbList",
+				itemListElement: [
+					{
+						"@type": "ListItem",
+						position: 1,
+						name: en ? "Home" : "Accueil",
+						item: `${SITE_URL}/${locale}`,
+					},
+					{
+						"@type": "ListItem",
+						position: 2,
+						name: en ? "Projects" : "Projets",
+						item: `${SITE_URL}/${locale}/projets`,
+					},
+					{
+						"@type": "ListItem",
+						position: 3,
+						name: p.title,
+						item: pageUrl,
+					},
+				],
+			},
+		],
+	};
 
 	return (
 		<PageLayout>
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{
+					__html: JSON.stringify(projectJsonLd).replace(/</g, "\\u003c"),
+				}}
+			/>
 			<PageHeader
 				locale={locale}
 				kicker={loc(CATEGORIES[info.category], locale)}
@@ -187,7 +233,7 @@ export default async function ProjectDetail({
 						)}
 
 						{logos[slug] && (
-							<div
+							<section
 								className="project-brand-images"
 								aria-label={en ? "Project visuals" : "Visuels du projet"}
 							>
@@ -204,7 +250,7 @@ export default async function ProjectDetail({
 										<figcaption>{logo.name}</figcaption>
 									</figure>
 								))}
-							</div>
+							</section>
 						)}
 
 						{[
