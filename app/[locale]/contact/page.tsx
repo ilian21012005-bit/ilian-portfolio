@@ -74,14 +74,16 @@ export default async function Contact({
 							<dt>{t("avail_where")}</dt>
 							<dd>{t("avail_where_value")}</dd>
 						</div>
-						<div>
-							<dt>{t("phone")}</dt>
-							<dd className="tabular-nums">
-								<a href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}>
-									{CONTACT.phone}
-								</a>
-							</dd>
-						</div>
+						{CONTACT.phone ? (
+							<div>
+								<dt>{t("phone")}</dt>
+								<dd className="tabular-nums">
+									<a href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}>
+										{CONTACT.phone}
+									</a>
+								</dd>
+							</div>
+						) : null}
 					</dl>
 					<div className="contact-socials">
 						<a
