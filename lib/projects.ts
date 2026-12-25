@@ -668,7 +668,7 @@ export const PROJECTS: Project[] = [
 		},
 		media: [
 			{
-				src: "/project-images/zerostrike-ingame.png",
+				src: "/project-images/zerostrike-ingame.webp",
 				alt: {
 					fr: "Écran principal Phaser 3 de ZeroStrike pendant une partie en arène.",
 					en: "ZeroStrike Phaser 3 main display during an active arena match.",
@@ -681,7 +681,7 @@ export const PROJECTS: Project[] = [
 				height: 1080,
 			},
 			{
-				src: "/project-images/zerostrike-lobby.png",
+				src: "/project-images/zerostrike-lobby.webp",
 				alt: {
 					fr: "Salon d’attente ZeroStrike affichant les joueurs connectés prêts à lancer la partie.",
 					en: "ZeroStrike lobby screen showing connected players ready to start.",

@@ -247,7 +247,7 @@ export const ADDITIONAL_PROJECTS: Project[] = [
 		},
 		media: [
 			{
-				src: "/project-images/karu-app.png",
+				src: "/project-images/karu-app.webp",
 				alt: {
 					fr: "Interface Windows de l’application Karu affichant la bibliothèque locale de clips et les contrôles de capture.",
 					en: "Windows interface of the Karu application showing the local clip library and capture controls.",
